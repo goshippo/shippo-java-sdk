@@ -10,8 +10,10 @@ import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.operations.ListManifests;
 import com.goshippo.shippo_sdk.utils.Headers;
 import com.goshippo.shippo_sdk.utils.LazySingletonValue;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
 import java.lang.Long;
+import java.time.Duration;
 import java.util.Optional;
 
 public class ListManifestsRequestBuilder {
@@ -24,6 +26,7 @@ public class ListManifestsRequestBuilder {
                             "results",
                             "5",
                             new TypeReference<Optional<Long>>() {});
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -54,6 +57,18 @@ public class ListManifestsRequestBuilder {
         this.results = results;
         return this;
     }
+                
+    public ListManifestsRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public ListManifestsRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
 
     private ListManifestsRequest buildRequest() {
@@ -71,9 +86,12 @@ public class ListManifestsRequestBuilder {
     }
 
     public ListManifestsResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<ListManifestsRequest, ListManifestsResponse> operation
-              = new ListManifests.Sync(sdkConfiguration, _headers);
+              = new ListManifests.Sync(sdkConfiguration, options, _headers);
         ListManifestsRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

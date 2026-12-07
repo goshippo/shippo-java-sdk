@@ -21,6 +21,7 @@ import com.goshippo.shippo_sdk.utils.Headers;
 import com.goshippo.shippo_sdk.utils.Hook.AfterErrorContextImpl;
 import com.goshippo.shippo_sdk.utils.Hook.AfterSuccessContextImpl;
 import com.goshippo.shippo_sdk.utils.Hook.BeforeRequestContextImpl;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.SerializedBody;
 import com.goshippo.shippo_sdk.utils.Utils.JsonShape;
 import com.goshippo.shippo_sdk.utils.Utils;
@@ -31,6 +32,8 @@ import java.lang.Object;
 import java.lang.String;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.time.Duration;
+import java.util.List;
 import java.util.Optional;
 
 
@@ -41,19 +44,23 @@ public class CreateEmbeddedAuthorization {
         final String baseUrl;
         final CreateEmbeddedAuthorizationSecurity security;
         final SecuritySource securitySource;
+        final Optional<Duration> timeout;
         final HTTPClient client;
         final Headers _headers;
         final Globals operationGlobals;
 
         public Base(
                 SDKConfiguration sdkConfiguration, CreateEmbeddedAuthorizationSecurity security,
-                Headers _headers) {
+                Optional<Options> options, Headers _headers) {
             this.sdkConfiguration = sdkConfiguration;
             this._headers =_headers;
             this.baseUrl = this.sdkConfiguration.serverUrl();
             this.security = security;
             // hooks will be passed method level security only
             this.securitySource = SecuritySource.of(security);
+            options
+                    .ifPresent(o -> o.validate(List.of(Options.Option.TIMEOUT)));
+            this.timeout = options.flatMap(Options::timeout).or(sdkConfiguration::timeout);
             this.client = this.sdkConfiguration.client();
             this.operationGlobals = new Globals();
             this.sdkConfiguration.globals.getParam("header", "SHIPPO-API-VERSION")
@@ -94,7 +101,8 @@ public class CreateEmbeddedAuthorization {
             String url = Utils.generateURL(
                     this.baseUrl,
                     "/embedded/authz");
-            HTTPRequest req = new HTTPRequest(url, "POST");
+            HTTPRequest req = new HTTPRequest(url, "POST")
+                    .timeout(this.timeout);
             Object convertedRequest = Utils.convertToShape(
                     request,
                     JsonShape.DEFAULT,
@@ -123,9 +131,16 @@ public class CreateEmbeddedAuthorization {
         public Sync(
                 SDKConfiguration sdkConfiguration, CreateEmbeddedAuthorizationSecurity security,
                 Headers _headers) {
+            this(sdkConfiguration, security,
+                    Optional.empty(), _headers);
+        }
+
+        public Sync(
+                SDKConfiguration sdkConfiguration, CreateEmbeddedAuthorizationSecurity security,
+                Optional<Options> options, Headers _headers) {
             super(
                   sdkConfiguration, security,
-                  _headers);
+                  options, _headers);
         }
 
         private HttpRequest onBuildRequest(CreateEmbeddedAuthorizationRequest request) throws Exception {

@@ -20,6 +20,7 @@ import com.goshippo.shippo_sdk.utils.Headers;
 import com.goshippo.shippo_sdk.utils.Hook.AfterErrorContextImpl;
 import com.goshippo.shippo_sdk.utils.Hook.AfterSuccessContextImpl;
 import com.goshippo.shippo_sdk.utils.Hook.BeforeRequestContextImpl;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.SerializedBody;
 import com.goshippo.shippo_sdk.utils.Utils.JsonShape;
 import com.goshippo.shippo_sdk.utils.Utils;
@@ -29,6 +30,8 @@ import java.lang.Object;
 import java.lang.String;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.time.Duration;
+import java.util.List;
 import java.util.Optional;
 
 
@@ -38,15 +41,21 @@ public class UpdateShippoAccount {
         final SDKConfiguration sdkConfiguration;
         final String baseUrl;
         final SecuritySource securitySource;
+        final Optional<Duration> timeout;
         final HTTPClient client;
         final Headers _headers;
         final Globals operationGlobals;
 
-        public Base(SDKConfiguration sdkConfiguration, Headers _headers) {
+        public Base(
+                SDKConfiguration sdkConfiguration, Optional<Options> options,
+                Headers _headers) {
             this.sdkConfiguration = sdkConfiguration;
             this._headers =_headers;
             this.baseUrl = this.sdkConfiguration.serverUrl();
             this.securitySource = this.sdkConfiguration.securitySource();
+            options
+                    .ifPresent(o -> o.validate(List.of(Options.Option.TIMEOUT)));
+            this.timeout = options.flatMap(Options::timeout).or(sdkConfiguration::timeout);
             this.client = this.sdkConfiguration.client();
             this.operationGlobals = new Globals();
             this.sdkConfiguration.globals.getParam("header", "SHIPPO-API-VERSION")
@@ -89,7 +98,8 @@ public class UpdateShippoAccount {
                     this.baseUrl,
                     "/shippo-accounts/{ShippoAccountId}",
                     request, this.operationGlobals);
-            HTTPRequest req = new HTTPRequest(url, "PUT");
+            HTTPRequest req = new HTTPRequest(url, "PUT")
+                    .timeout(this.timeout);
             Object convertedRequest = Utils.convertToShape(
                     request,
                     JsonShape.DEFAULT,
@@ -113,7 +123,16 @@ public class UpdateShippoAccount {
     public static class Sync extends Base
             implements RequestOperation<UpdateShippoAccountRequest, UpdateShippoAccountResponse> {
         public Sync(SDKConfiguration sdkConfiguration, Headers _headers) {
-            super(sdkConfiguration, _headers);
+            this(sdkConfiguration, Optional.empty(),
+                    _headers);
+        }
+
+        public Sync(
+                SDKConfiguration sdkConfiguration, Optional<Options> options,
+                Headers _headers) {
+            super(
+                  sdkConfiguration, options,
+                  _headers);
         }
 
         private HttpRequest onBuildRequest(UpdateShippoAccountRequest request) throws Exception {

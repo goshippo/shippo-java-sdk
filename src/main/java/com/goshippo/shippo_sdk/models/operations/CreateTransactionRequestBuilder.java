@@ -8,11 +8,15 @@ import static com.goshippo.shippo_sdk.operations.Operations.RequestOperation;
 import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.operations.CreateTransaction;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
+import java.time.Duration;
+import java.util.Optional;
 
 public class CreateTransactionRequestBuilder {
 
     private CreateTransactionRequestBody request;
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -25,11 +29,26 @@ public class CreateTransactionRequestBuilder {
         this.request = request;
         return this;
     }
+                
+    public CreateTransactionRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public CreateTransactionRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
     public CreateTransactionResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<CreateTransactionRequestBody, CreateTransactionResponse> operation
-              = new CreateTransaction.Sync(sdkConfiguration, _headers);
+              = new CreateTransaction.Sync(sdkConfiguration, options, _headers);
 
         return operation.handleResponse(operation.doRequest(request));
     }

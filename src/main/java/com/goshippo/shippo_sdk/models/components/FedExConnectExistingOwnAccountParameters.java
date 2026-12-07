@@ -25,7 +25,7 @@ import java.util.Optional;
  * <p>In the case of masked fields, they should be handled carefully.
  * 
  * <p>Fields also must consider:
- * - Not providing a *fields* in parameters will not result in a change to any configured value
+ * - Not providing a *field* in parameters will not result in a change to any configured value
  * - Providing a value in a *masked field* with ****** (exactly 6 asterisks) will not change the
  * configured value
  * - Providing *field* with null will clear the configured value

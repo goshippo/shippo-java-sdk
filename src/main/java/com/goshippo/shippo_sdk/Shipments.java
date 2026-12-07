@@ -18,7 +18,9 @@ import com.goshippo.shippo_sdk.operations.CreateShipment;
 import com.goshippo.shippo_sdk.operations.GetShipment;
 import com.goshippo.shippo_sdk.operations.ListShipments;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import java.lang.String;
+import java.util.Optional;
 
 /**
  * A shipment is the act of transporting goods. A shipment object contains **to** and **from**
@@ -86,8 +88,38 @@ public class Shipments {
      * @throws RuntimeException subclass if the API call fails
      */
     public ListShipmentsResponse list(ListShipmentsRequest request) {
+        return list(request, Optional.empty());
+    }
+
+    /**
+     * List all shipments
+     * 
+     * <p>Returns a list of all shipment objects.
+     * 
+     * <p>To filter results, use the optional query parameters below. Provided dates should be ISO 8601 UTC
+     * dates (timezone offsets are currently not supported).
+     * 
+     * <p>- `object_created_gt`: object(s) created after the provided date time
+     * - `object_created_gte`: object(s) created at or after the provided date time
+     * - `object_created_lt`: object(s) created before the provided date time
+     * - `object_created_lte`: object(s) created at or before the provided date time
+     * 
+     * <p>Date format examples: `2017-01-01`, `2017-01-01T03:30:30` (or `2017-01-01T03:30:30.5`),
+     * `2017-01-01T03:30:30Z`
+     * 
+     * <p>Example URL:
+     * `https://api.goshippo.com/shipments/?object_created_gte=2017-01-01T00:00:30&amp;object_created_lt=2017-04-01T00:00:30`
+     * 
+     * <p>Note: Shipment objects older than 390 days are not returned.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ListShipmentsResponse list(ListShipmentsRequest request, Optional<Options> options) {
         RequestOperation<ListShipmentsRequest, ListShipmentsResponse> operation
-              = new ListShipments.Sync(sdkConfiguration, _headers);
+              = new ListShipments.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -112,8 +144,22 @@ public class Shipments {
      * @throws RuntimeException subclass if the API call fails
      */
     public CreateShipmentResponse create(ShipmentCreateRequest request) {
+        return create(request, Optional.empty());
+    }
+
+    /**
+     * Create a new shipment
+     * 
+     * <p>Creates a new shipment object.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateShipmentResponse create(ShipmentCreateRequest request, Optional<Options> options) {
         RequestOperation<ShipmentCreateRequest, CreateShipmentResponse> operation
-              = new CreateShipment.Sync(sdkConfiguration, _headers);
+              = new CreateShipment.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -140,13 +186,28 @@ public class Shipments {
      * @throws RuntimeException subclass if the API call fails
      */
     public GetShipmentResponse get(String shipmentId) {
+        return get(shipmentId, Optional.empty());
+    }
+
+    /**
+     * Retrieve a shipment
+     * 
+     * <p>Returns an existing shipment using an object ID. Shipment objects older than 390 days are not
+     * returned.
+     * 
+     * @param shipmentId Object ID of the shipment to update
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetShipmentResponse get(String shipmentId, Optional<Options> options) {
         GetShipmentRequest request =
             GetShipmentRequest
                 .builder()
                 .shipmentId(shipmentId)
                 .build();
         RequestOperation<GetShipmentRequest, GetShipmentResponse> operation
-              = new GetShipment.Sync(sdkConfiguration, _headers);
+              = new GetShipment.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

@@ -8,14 +8,31 @@ import static com.goshippo.shippo_sdk.operations.Operations.RequestOperation;
 import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.operations.DeleteDefaultParcelTemplate;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
+import com.goshippo.shippo_sdk.utils.Utils;
+import java.time.Duration;
+import java.util.Optional;
 
 public class DeleteDefaultParcelTemplateRequestBuilder {
 
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
     public DeleteDefaultParcelTemplateRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
+    }
+                
+    public DeleteDefaultParcelTemplateRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public DeleteDefaultParcelTemplateRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
     }
 
 
@@ -27,9 +44,12 @@ public class DeleteDefaultParcelTemplateRequestBuilder {
     }
 
     public DeleteDefaultParcelTemplateResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<DeleteDefaultParcelTemplateRequest, DeleteDefaultParcelTemplateResponse> operation
-              = new DeleteDefaultParcelTemplate.Sync(sdkConfiguration, _headers);
+              = new DeleteDefaultParcelTemplate.Sync(sdkConfiguration, options, _headers);
         DeleteDefaultParcelTemplateRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

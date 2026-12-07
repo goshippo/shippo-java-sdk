@@ -9,11 +9,15 @@ import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.models.components.ServiceGroupUpdateRequest;
 import com.goshippo.shippo_sdk.operations.UpdateServiceGroup;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
+import java.time.Duration;
+import java.util.Optional;
 
 public class UpdateServiceGroupRequestBuilder {
 
     private ServiceGroupUpdateRequest request;
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -26,11 +30,26 @@ public class UpdateServiceGroupRequestBuilder {
         this.request = request;
         return this;
     }
+                
+    public UpdateServiceGroupRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public UpdateServiceGroupRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
     public UpdateServiceGroupResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<ServiceGroupUpdateRequest, UpdateServiceGroupResponse> operation
-              = new UpdateServiceGroup.Sync(sdkConfiguration, _headers);
+              = new UpdateServiceGroup.Sync(sdkConfiguration, options, _headers);
 
         return operation.handleResponse(operation.doRequest(request));
     }

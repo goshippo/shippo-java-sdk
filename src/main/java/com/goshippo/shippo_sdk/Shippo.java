@@ -10,7 +10,9 @@ import com.goshippo.shippo_sdk.utils.Hook.SdkInitData;
 import com.goshippo.shippo_sdk.utils.RetryConfig;
 import com.goshippo.shippo_sdk.utils.SpeakeasyHTTPClient;
 import com.goshippo.shippo_sdk.utils.Utils;
+import java.lang.IllegalArgumentException;
 import java.lang.String;
+import java.time.Duration;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -38,7 +40,7 @@ public class Shippo {
     private final Addresses addresses;
 
     /**
-     * A batch is a technique for creating multiple labels at once. Use the  batch object to create and
+     * A batch is a technique for creating multiple labels at once. Use the batch object to create and
      * purchase many shipments in two API calls. After creating the batch, retrieve the batch to verify
      * that all shipments are valid.
      * 
@@ -55,8 +57,7 @@ public class Shippo {
 
     /**
      * Customs declarations are relevant information, including one or multiple customs items, you need to
-     * provide for
-     * customs clearance for your international shipments.
+     * provide for customs clearance for your international shipments.
      */
     private final CustomsDeclarations customsDeclarations;
 
@@ -67,9 +68,9 @@ public class Shippo {
     private final CustomsItems customsItems;
 
     /**
-     * Mint short-lived JSON Web Tokens (JWTs) for client-side applications, so you never ship a
-     * long-lived API token to the browser. Authenticate the request with a Shippo API token or an
-     * OAuth bearer token, then pass the returned token as `Authorization: JWT &lt;JWT_TOKEN&gt;`.
+     * Mint short-lived JSON Web Tokens (JWTs) for client-side applications, so you never ship a long-lived
+     * API token to the browser. Authenticate the request with a Shippo API token or an OAuth bearer token,
+     * then pass the returned token as `Authorization: JWT &lt;JWT_TOKEN&gt;`.
      * See our [Authentication using JWT
      * guide](https://docs.goshippo.com/docs/guides_general/authentication_using_jwt/) for details.
      */
@@ -97,7 +98,7 @@ public class Shippo {
     /**
      * A manifest is a single-page document with a barcode that carriers can scan to accept all packages
      * into transit without the need to scan each item individually.
-     * They are close-outs of shipping labels of a certain day. Some carriers require manifests to  process
+     * They are close-outs of shipping labels of a certain day. Some carriers require manifests to process
      * the shipments.
      */
     private final Manifests manifests;
@@ -166,7 +167,7 @@ public class Shippo {
      * from the [Transaction](/shippoapi/public-api/transactions) object.
      * <br><br>&lt;/p&gt;
      * A tracking status of a package is an indication of current location of a package in the supply
-     * chain. For example,  sorting, warehousing, or out for delivery. Use the tracking status object to
+     * chain. For example, sorting, warehousing, or out for delivery. Use the tracking status object to
      * track the location of your shipments.
      * 
      * <p>When using your [Test](https://docs.goshippo.com/docs/guides_general/authentication/) token for
@@ -186,15 +187,12 @@ public class Shippo {
 
     /**
      * A user parcel template represents a package used for shipping that has preset dimensions and
-     * attributes defined
-     * by you. They are useful for capturing attributes of parcel-types you frequently use for shipping,
-     * allowing
-     * them to be defined once and then used for many shipments. These parcel templates can also be used
-     * for live rates.
+     * attributes defined by you. They are useful for capturing attributes of parcel-types you frequently
+     * use for shipping, allowing them to be defined once and then used for many shipments. These parcel
+     * templates can also be used for live rates.
      * 
      * <p>User parcel templates can also be created using a carrier parcel template, where the dimensions will
-     * be copied from
-     * the carrier presets, but the weight can be configured by you.
+     * be copied from the carrier presets, but the weight can be configured by you.
      */
     private final UserParcelTemplates userParcelTemplates;
 
@@ -226,7 +224,7 @@ public class Shippo {
     }
 
     /**
-     * A batch is a technique for creating multiple labels at once. Use the  batch object to create and
+     * A batch is a technique for creating multiple labels at once. Use the batch object to create and
      * purchase many shipments in two API calls. After creating the batch, retrieve the batch to verify
      * that all shipments are valid.
      * 
@@ -247,8 +245,7 @@ public class Shippo {
 
     /**
      * Customs declarations are relevant information, including one or multiple customs items, you need to
-     * provide for
-     * customs clearance for your international shipments.
+     * provide for customs clearance for your international shipments.
      */
     public CustomsDeclarations customsDeclarations() {
         return customsDeclarations;
@@ -263,9 +260,9 @@ public class Shippo {
     }
 
     /**
-     * Mint short-lived JSON Web Tokens (JWTs) for client-side applications, so you never ship a
-     * long-lived API token to the browser. Authenticate the request with a Shippo API token or an
-     * OAuth bearer token, then pass the returned token as `Authorization: JWT &lt;JWT_TOKEN&gt;`.
+     * Mint short-lived JSON Web Tokens (JWTs) for client-side applications, so you never ship a long-lived
+     * API token to the browser. Authenticate the request with a Shippo API token or an OAuth bearer token,
+     * then pass the returned token as `Authorization: JWT &lt;JWT_TOKEN&gt;`.
      * See our [Authentication using JWT
      * guide](https://docs.goshippo.com/docs/guides_general/authentication_using_jwt/) for details.
      */
@@ -297,7 +294,7 @@ public class Shippo {
     /**
      * A manifest is a single-page document with a barcode that carriers can scan to accept all packages
      * into transit without the need to scan each item individually.
-     * They are close-outs of shipping labels of a certain day. Some carriers require manifests to  process
+     * They are close-outs of shipping labels of a certain day. Some carriers require manifests to process
      * the shipments.
      */
     public Manifests manifests() {
@@ -384,7 +381,7 @@ public class Shippo {
      * from the [Transaction](/shippoapi/public-api/transactions) object.
      * <br><br>&lt;/p&gt;
      * A tracking status of a package is an indication of current location of a package in the supply
-     * chain. For example,  sorting, warehousing, or out for delivery. Use the tracking status object to
+     * chain. For example, sorting, warehousing, or out for delivery. Use the tracking status object to
      * track the location of your shipments.
      * 
      * <p>When using your [Test](https://docs.goshippo.com/docs/guides_general/authentication/) token for
@@ -408,15 +405,12 @@ public class Shippo {
 
     /**
      * A user parcel template represents a package used for shipping that has preset dimensions and
-     * attributes defined
-     * by you. They are useful for capturing attributes of parcel-types you frequently use for shipping,
-     * allowing
-     * them to be defined once and then used for many shipments. These parcel templates can also be used
-     * for live rates.
+     * attributes defined by you. They are useful for capturing attributes of parcel-types you frequently
+     * use for shipping, allowing them to be defined once and then used for many shipments. These parcel
+     * templates can also be used for live rates.
      * 
      * <p>User parcel templates can also be created using a carrier parcel template, where the dimensions will
-     * be copied from
-     * the carrier presets, but the weight can be configured by you.
+     * be copied from the carrier presets, but the weight can be configured by you.
      */
     public UserParcelTemplates userParcelTemplates() {
         return userParcelTemplates;
@@ -539,6 +533,23 @@ public class Shippo {
         }
 
         /**
+         * Sets the default timeout for each request attempt. A per-call {@code timeout}
+         * takes precedence; this takes precedence over {@code x-speakeasy-timeout}.
+         * It bounds the whole call, including reading the response body.
+         *
+         * @param timeout The timeout to apply to every request; must be positive.
+         * @return The builder instance.
+         */
+        public Builder timeout(Duration timeout) {
+            Utils.checkNotNull(timeout, "timeout");
+            if (timeout.isZero() || timeout.isNegative()) {
+                throw new IllegalArgumentException("timeout must be positive");
+            }
+            this.sdkConfiguration.setTimeout(Optional.of(timeout));
+            return this;
+        }
+
+        /**
          * Enables debug logging for HTTP requests and responses, including JSON body content.
          * <p>
          * Convenience method that calls {@link HTTPClient#enableDebugLogging(boolean)}.
@@ -563,6 +574,17 @@ public class Shippo {
          */
         public Builder shippoApiVersion(String shippoApiVersion) {
             this.sdkConfiguration.globals.putParam("header", "SHIPPO-API-VERSION", shippoApiVersion);
+            return this;
+        }
+
+        /**
+         * Allows setting the shippoAccountId parameter for all supported operations.
+         *
+         * @param shippoAccountId The value to set.
+         * @return The builder instance.
+         */
+        public Builder shippoAccountId(String shippoAccountId) {
+            this.sdkConfiguration.globals.putParam("header", "SHIPPO-ACCOUNT-ID", shippoAccountId);
             return this;
         }
         // Visible for testing, may be accessed via reflection in tests

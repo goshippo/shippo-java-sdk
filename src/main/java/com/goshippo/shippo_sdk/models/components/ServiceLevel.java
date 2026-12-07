@@ -17,13 +17,10 @@ import java.util.Optional;
  * ServiceLevel
  * 
  * <p>Used for some Service Levels to link to the more "generic" version of this Service Level - for
- * example,
- * if this Service Level is a variation specific to shipments to Europe("ups_saver_eu"), the "parent"
- * is
- * the fully generic version ("ups_saver"). Helpful when displaying Service Levels to users. Has the
- * same
- * structure of the servicelevel - "name", "token", "terms", and "extended_token", or it is otherwise
- * null.
+ * example, if this Service Level is a variation specific to shipments to Europe ("ups_saver_eu"), the
+ * "parent" is the fully generic version ("ups_saver"). Helpful when displaying Service Levels to
+ * users. Has the same structure as the servicelevel - "name", "token", "terms", and "extended_token",
+ * or it is otherwise null.
  */
 public class ServiceLevel {
     /**
@@ -37,9 +34,9 @@ public class ServiceLevel {
     private Optional<String> name;
 
     /**
-     * Further clarification of the service. For FedEx, a value of `ONERATE` indicates this
-     * rate is a FedEx One Rate variant of the same service level — it shares the same
-     * `token` as the standard-rate object but is a separate rate with its own `amount`.
+     * Further clarification of the service. For FedEx, a value of `ONERATE` indicates this rate is a FedEx
+     * One Rate variant of the same service level — it shares the same `token` as the standard-rate object
+     * but is a separate rate with its own `amount`.
      * Standard (non-One Rate) rates have an empty string here.
      */
     @JsonInclude(Include.NON_ABSENT)
@@ -96,9 +93,9 @@ public class ServiceLevel {
     }
 
     /**
-     * Further clarification of the service. For FedEx, a value of `ONERATE` indicates this
-     * rate is a FedEx One Rate variant of the same service level — it shares the same
-     * `token` as the standard-rate object but is a separate rate with its own `amount`.
+     * Further clarification of the service. For FedEx, a value of `ONERATE` indicates this rate is a FedEx
+     * One Rate variant of the same service level — it shares the same `token` as the standard-rate object
+     * but is a separate rate with its own `amount`.
      * Standard (non-One Rate) rates have an empty string here.
      */
     @JsonIgnore
@@ -156,9 +153,9 @@ public class ServiceLevel {
     }
 
     /**
-     * Further clarification of the service. For FedEx, a value of `ONERATE` indicates this
-     * rate is a FedEx One Rate variant of the same service level — it shares the same
-     * `token` as the standard-rate object but is a separate rate with its own `amount`.
+     * Further clarification of the service. For FedEx, a value of `ONERATE` indicates this rate is a FedEx
+     * One Rate variant of the same service level — it shares the same `token` as the standard-rate object
+     * but is a separate rate with its own `amount`.
      * Standard (non-One Rate) rates have an empty string here.
      */
     public ServiceLevel withTerms(String terms) {
@@ -169,9 +166,9 @@ public class ServiceLevel {
 
 
     /**
-     * Further clarification of the service. For FedEx, a value of `ONERATE` indicates this
-     * rate is a FedEx One Rate variant of the same service level — it shares the same
-     * `token` as the standard-rate object but is a separate rate with its own `amount`.
+     * Further clarification of the service. For FedEx, a value of `ONERATE` indicates this rate is a FedEx
+     * One Rate variant of the same service level — it shares the same `token` as the standard-rate object
+     * but is a separate rate with its own `amount`.
      * Standard (non-One Rate) rates have an empty string here.
      */
     public ServiceLevel withTerms(Optional<String> terms) {
@@ -298,9 +295,9 @@ public class ServiceLevel {
 
 
         /**
-         * Further clarification of the service. For FedEx, a value of `ONERATE` indicates this
-         * rate is a FedEx One Rate variant of the same service level — it shares the same
-         * `token` as the standard-rate object but is a separate rate with its own `amount`.
+         * Further clarification of the service. For FedEx, a value of `ONERATE` indicates this rate is a FedEx
+         * One Rate variant of the same service level — it shares the same `token` as the standard-rate object
+         * but is a separate rate with its own `amount`.
          * Standard (non-One Rate) rates have an empty string here.
          */
         public Builder terms(String terms) {
@@ -310,9 +307,9 @@ public class ServiceLevel {
         }
 
         /**
-         * Further clarification of the service. For FedEx, a value of `ONERATE` indicates this
-         * rate is a FedEx One Rate variant of the same service level — it shares the same
-         * `token` as the standard-rate object but is a separate rate with its own `amount`.
+         * Further clarification of the service. For FedEx, a value of `ONERATE` indicates this rate is a FedEx
+         * One Rate variant of the same service level — it shares the same `token` as the standard-rate object
+         * but is a separate rate with its own `amount`.
          * Standard (non-One Rate) rates have an empty string here.
          */
         public Builder terms(Optional<String> terms) {

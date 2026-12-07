@@ -9,14 +9,17 @@ import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.models.components.UserParcelTemplateUpdateRequest;
 import com.goshippo.shippo_sdk.operations.UpdateUserParcelTemplate;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
 import java.lang.String;
+import java.time.Duration;
 import java.util.Optional;
 
 public class UpdateUserParcelTemplateRequestBuilder {
 
     private String userParcelTemplateObjectId;
     private Optional<? extends UserParcelTemplateUpdateRequest> userParcelTemplateUpdateRequest = Optional.empty();
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -41,6 +44,18 @@ public class UpdateUserParcelTemplateRequestBuilder {
         this.userParcelTemplateUpdateRequest = userParcelTemplateUpdateRequest;
         return this;
     }
+                
+    public UpdateUserParcelTemplateRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public UpdateUserParcelTemplateRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
 
     private UpdateUserParcelTemplateRequest buildRequest() {
@@ -52,9 +67,12 @@ public class UpdateUserParcelTemplateRequestBuilder {
     }
 
     public UpdateUserParcelTemplateResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<UpdateUserParcelTemplateRequest, UpdateUserParcelTemplateResponse> operation
-              = new UpdateUserParcelTemplate.Sync(sdkConfiguration, _headers);
+              = new UpdateUserParcelTemplate.Sync(sdkConfiguration, options, _headers);
         UpdateUserParcelTemplateRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));
