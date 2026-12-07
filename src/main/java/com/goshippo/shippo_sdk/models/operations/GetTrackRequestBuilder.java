@@ -8,13 +8,17 @@ import static com.goshippo.shippo_sdk.operations.Operations.RequestOperation;
 import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.operations.GetTrack;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
 import java.lang.String;
+import java.time.Duration;
+import java.util.Optional;
 
 public class GetTrackRequestBuilder {
 
     private String trackingNumber;
     private String carrier;
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -33,6 +37,18 @@ public class GetTrackRequestBuilder {
         this.carrier = carrier;
         return this;
     }
+                
+    public GetTrackRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public GetTrackRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
 
     private GetTrackRequest buildRequest() {
@@ -44,9 +60,12 @@ public class GetTrackRequestBuilder {
     }
 
     public GetTrackResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<GetTrackRequest, GetTrackResponse> operation
-              = new GetTrack.Sync(sdkConfiguration, _headers);
+              = new GetTrack.Sync(sdkConfiguration, options, _headers);
         GetTrackRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

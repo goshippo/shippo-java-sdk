@@ -14,6 +14,7 @@ import com.goshippo.shippo_sdk.models.operations.GetTrackResponse;
 import com.goshippo.shippo_sdk.operations.CreateTrack;
 import com.goshippo.shippo_sdk.operations.GetTrack;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import java.lang.String;
 import java.util.Optional;
 
@@ -24,7 +25,7 @@ import java.util.Optional;
  * from the [Transaction](/shippoapi/public-api/transactions) object.
  * <br><br>&lt;/p&gt;
  * A tracking status of a package is an indication of current location of a package in the supply
- * chain. For example,  sorting, warehousing, or out for delivery. Use the tracking status object to
+ * chain. For example, sorting, warehousing, or out for delivery. Use the tracking status object to
  * track the location of your shipments.
  * 
  * <p>When using your [Test](https://docs.goshippo.com/docs/guides_general/authentication/) token for
@@ -70,7 +71,8 @@ public class TrackingStatus {
      * @throws RuntimeException subclass if the API call fails
      */
     public CreateTrackResponse create(String carrier, String trackingNumber) {
-        return create(carrier, Optional.empty(), trackingNumber);
+        return create(carrier, Optional.empty(), trackingNumber,
+            Optional.empty());
     }
 
     /**
@@ -90,6 +92,28 @@ public class TrackingStatus {
     public CreateTrackResponse create(
             String carrier, Optional<String> metadata,
             String trackingNumber) {
+        return create(carrier, metadata, trackingNumber,
+            Optional.empty());
+    }
+
+    /**
+     * Register a tracking webhook
+     * 
+     * <p>Registers a webhook that will send HTTP notifications to you when the status of your tracked package
+     * changes. For more details on creating a webhook, see our guides on
+     * [Webhooks](https://docs.goshippo.com/docs/tracking/webhooks/) and
+     * [Tracking](https://docs.goshippo.com/docs/tracking/tracking/).
+     * 
+     * @param carrier 
+     * @param metadata 
+     * @param trackingNumber 
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateTrackResponse create(
+            String carrier, Optional<String> metadata,
+            String trackingNumber, Optional<Options> options) {
         TracksRequest request =
             TracksRequest
                 .builder()
@@ -98,7 +122,7 @@ public class TrackingStatus {
                 .trackingNumber(trackingNumber)
                 .build();
         RequestOperation<TracksRequest, CreateTrackResponse> operation
-              = new CreateTrack.Sync(sdkConfiguration, _headers);
+              = new CreateTrack.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -124,6 +148,23 @@ public class TrackingStatus {
      * @throws RuntimeException subclass if the API call fails
      */
     public GetTrackResponse get(String trackingNumber, String carrier) {
+        return get(trackingNumber, carrier, Optional.empty());
+    }
+
+    /**
+     * Get a tracking status
+     * 
+     * <p>Returns the tracking status of a shipment using a carrier name and a tracking number.
+     * 
+     * @param trackingNumber Tracking number
+     * @param carrier Name of the carrier
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetTrackResponse get(
+            String trackingNumber, String carrier,
+            Optional<Options> options) {
         GetTrackRequest request =
             GetTrackRequest
                 .builder()
@@ -131,7 +172,7 @@ public class TrackingStatus {
                 .carrier(carrier)
                 .build();
         RequestOperation<GetTrackRequest, GetTrackResponse> operation
-              = new GetTrack.Sync(sdkConfiguration, _headers);
+              = new GetTrack.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

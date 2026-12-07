@@ -27,13 +27,14 @@ import com.goshippo.shippo_sdk.operations.GetBatch;
 import com.goshippo.shippo_sdk.operations.PurchaseBatch;
 import com.goshippo.shippo_sdk.operations.RemoveShipmentsFromBatch;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import java.lang.Long;
 import java.lang.String;
 import java.util.List;
 import java.util.Optional;
 
 /**
- * A batch is a technique for creating multiple labels at once. Use the  batch object to create and
+ * A batch is a technique for creating multiple labels at once. Use the batch object to create and
  * purchase many shipments in two API calls. After creating the batch, retrieve the batch to verify
  * that all shipments are valid.
  * 
@@ -75,8 +76,25 @@ public class Batches {
      * @throws RuntimeException subclass if the API call fails
      */
     public CreateBatchResponse create(BatchCreateRequest request) {
+        return create(request, Optional.empty());
+    }
+
+    /**
+     * Create a batch
+     * 
+     * <p>Creates a new batch object for purchasing shipping labels for many shipments at once. Batches are
+     * created asynchronously. This means that the API response won't include your batch shipments yet.
+     * 
+     * <p>You need to retrieve the batch later to verify that all batch shipments are valid.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateBatchResponse create(BatchCreateRequest request, Optional<Options> options) {
         RequestOperation<BatchCreateRequest, CreateBatchResponse> operation
-              = new CreateBatch.Sync(sdkConfiguration, _headers);
+              = new CreateBatch.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -88,6 +106,10 @@ public class Batches {
      * <p>Batch shipments are displayed 100 at a time. You can iterate through each page using the `?page=`
      * query parameter. You can also filter based on batch shipment status, for example, by passing a query
      * param like `?object_results=creation_failed`.
+     * 
+     * <p>Use this endpoint to get new `label_url` values when the `Expires` value on the current URLs is in
+     * the past. Send one call for each batch. If the batch `object_created` is more than one year ago,
+     * this endpoint does not return new URLs.
      * 
      * <p>For more details on filtering results, see our guide on
      * [filtering](https://docs.goshippo.com/docs/api_concepts/filtering/).
@@ -107,6 +129,10 @@ public class Batches {
      * query parameter. You can also filter based on batch shipment status, for example, by passing a query
      * param like `?object_results=creation_failed`.
      * 
+     * <p>Use this endpoint to get new `label_url` values when the `Expires` value on the current URLs is in
+     * the past. Send one call for each batch. If the batch `object_created` is more than one year ago,
+     * this endpoint does not return new URLs.
+     * 
      * <p>For more details on filtering results, see our guide on
      * [filtering](https://docs.goshippo.com/docs/api_concepts/filtering/).
      * 
@@ -115,7 +141,8 @@ public class Batches {
      * @throws RuntimeException subclass if the API call fails
      */
     public GetBatchResponse get(String batchId) {
-        return get(batchId, Optional.empty(), Optional.empty());
+        return get(batchId, Optional.empty(), Optional.empty(),
+            Optional.empty());
     }
 
     /**
@@ -126,6 +153,10 @@ public class Batches {
      * <p>Batch shipments are displayed 100 at a time. You can iterate through each page using the `?page=`
      * query parameter. You can also filter based on batch shipment status, for example, by passing a query
      * param like `?object_results=creation_failed`.
+     * 
+     * <p>Use this endpoint to get new `label_url` values when the `Expires` value on the current URLs is in
+     * the past. Send one call for each batch. If the batch `object_created` is more than one year ago,
+     * this endpoint does not return new URLs.
      * 
      * <p>For more details on filtering results, see our guide on
      * [filtering](https://docs.goshippo.com/docs/api_concepts/filtering/).
@@ -139,6 +170,36 @@ public class Batches {
     public GetBatchResponse get(
             String batchId, Optional<Long> page,
             Optional<Long> results) {
+        return get(batchId, page, results,
+            Optional.empty());
+    }
+
+    /**
+     * Retrieve a batch
+     * 
+     * <p>Returns a batch using an object ID.
+     * 
+     * <p>Batch shipments are displayed 100 at a time. You can iterate through each page using the `?page=`
+     * query parameter. You can also filter based on batch shipment status, for example, by passing a query
+     * param like `?object_results=creation_failed`.
+     * 
+     * <p>Use this endpoint to get new `label_url` values when the `Expires` value on the current URLs is in
+     * the past. Send one call for each batch. If the batch `object_created` is more than one year ago,
+     * this endpoint does not return new URLs.
+     * 
+     * <p>For more details on filtering results, see our guide on
+     * [filtering](https://docs.goshippo.com/docs/api_concepts/filtering/).
+     * 
+     * @param batchId Object ID of the batch
+     * @param page The page number you want to select
+     * @param results The number of results to return per page (max 100, default 5)
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetBatchResponse get(
+            String batchId, Optional<Long> page,
+            Optional<Long> results, Optional<Options> options) {
         GetBatchRequest request =
             GetBatchRequest
                 .builder()
@@ -147,7 +208,7 @@ public class Batches {
                 .results(results)
                 .build();
         RequestOperation<GetBatchRequest, GetBatchResponse> operation
-              = new GetBatch.Sync(sdkConfiguration, _headers);
+              = new GetBatch.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -173,6 +234,23 @@ public class Batches {
      * @throws RuntimeException subclass if the API call fails
      */
     public AddShipmentsToBatchResponse addShipments(String batchId, List<BatchShipmentCreateRequest> requestBody) {
+        return addShipments(batchId, requestBody, Optional.empty());
+    }
+
+    /**
+     * Add shipments to a batch
+     * 
+     * <p>Adds batch shipments to an existing batch.
+     * 
+     * @param batchId Object ID of the batch
+     * @param requestBody Array of shipments to add to the batch
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public AddShipmentsToBatchResponse addShipments(
+            String batchId, List<BatchShipmentCreateRequest> requestBody,
+            Optional<Options> options) {
         AddShipmentsToBatchRequest request =
             AddShipmentsToBatchRequest
                 .builder()
@@ -180,7 +258,7 @@ public class Batches {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<AddShipmentsToBatchRequest, AddShipmentsToBatchResponse> operation
-              = new AddShipmentsToBatch.Sync(sdkConfiguration, _headers);
+              = new AddShipmentsToBatch.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -190,7 +268,7 @@ public class Batches {
      * <p>Purchases an existing batch with a status of `VALID`.
      * Once you send a POST request to the purchase endpoint the batch status will change to `PURCHASING`.
      * When all the shipments are purchased, the status will change to `PURCHASED` and you will receive a
-     * `batch_purchased` webhook indicating that the batch has been purchased
+     * `batch_purchased` webhook indicating that the batch has been purchased.
      * 
      * @return The call builder
      */
@@ -204,20 +282,37 @@ public class Batches {
      * <p>Purchases an existing batch with a status of `VALID`.
      * Once you send a POST request to the purchase endpoint the batch status will change to `PURCHASING`.
      * When all the shipments are purchased, the status will change to `PURCHASED` and you will receive a
-     * `batch_purchased` webhook indicating that the batch has been purchased
+     * `batch_purchased` webhook indicating that the batch has been purchased.
      * 
      * @param batchId Object ID of the batch
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
     public PurchaseBatchResponse purchase(String batchId) {
+        return purchase(batchId, Optional.empty());
+    }
+
+    /**
+     * Purchase a batch
+     * 
+     * <p>Purchases an existing batch with a status of `VALID`.
+     * Once you send a POST request to the purchase endpoint the batch status will change to `PURCHASING`.
+     * When all the shipments are purchased, the status will change to `PURCHASED` and you will receive a
+     * `batch_purchased` webhook indicating that the batch has been purchased.
+     * 
+     * @param batchId Object ID of the batch
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public PurchaseBatchResponse purchase(String batchId, Optional<Options> options) {
         PurchaseBatchRequest request =
             PurchaseBatchRequest
                 .builder()
                 .batchId(batchId)
                 .build();
         RequestOperation<PurchaseBatchRequest, PurchaseBatchResponse> operation
-              = new PurchaseBatch.Sync(sdkConfiguration, _headers);
+              = new PurchaseBatch.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -243,6 +338,23 @@ public class Batches {
      * @throws RuntimeException subclass if the API call fails
      */
     public RemoveShipmentsFromBatchResponse removeShipments(String batchId, List<String> requestBody) {
+        return removeShipments(batchId, requestBody, Optional.empty());
+    }
+
+    /**
+     * Remove shipments from a batch
+     * 
+     * <p>Removes shipments from an existing batch shipment.
+     * 
+     * @param batchId Object ID of the batch
+     * @param requestBody Array of shipments object ids to remove from the batch
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public RemoveShipmentsFromBatchResponse removeShipments(
+            String batchId, List<String> requestBody,
+            Optional<Options> options) {
         RemoveShipmentsFromBatchRequest request =
             RemoveShipmentsFromBatchRequest
                 .builder()
@@ -250,7 +362,7 @@ public class Batches {
                 .requestBody(requestBody)
                 .build();
         RequestOperation<RemoveShipmentsFromBatchRequest, RemoveShipmentsFromBatchResponse> operation
-              = new RemoveShipmentsFromBatch.Sync(sdkConfiguration, _headers);
+              = new RemoveShipmentsFromBatch.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

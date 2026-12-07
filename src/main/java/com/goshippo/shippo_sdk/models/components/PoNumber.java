@@ -21,17 +21,18 @@ import java.util.Optional;
  */
 public class PoNumber {
     /**
-     * Custom prefix for PO number field (ZPL labels only). Up to 11 characters, including trailing
-     * spaces. Empty string indicates removal of default prefix. To use the default prefix, do not include
-     * this property.
+     * Custom prefix for PO number field (ZPL labels only). Up to 11 characters, including trailing spaces.
+     * Empty string indicates removal of default prefix.
+     * 
+     * <p>To use the default prefix, do not include this property.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("prefix")
     private Optional<String> prefix;
 
     /**
-     * Optional text to be printed on the shipping label for PO number. Up to 40 characters. If
-     * this is provided, reference_2 will be ignored.
+     * Optional text to be printed on the shipping label for PO number. Up to 40 characters. If this is
+     * provided, reference_2 will be ignored.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -69,9 +70,10 @@ public class PoNumber {
     }
 
     /**
-     * Custom prefix for PO number field (ZPL labels only). Up to 11 characters, including trailing
-     * spaces. Empty string indicates removal of default prefix. To use the default prefix, do not include
-     * this property.
+     * Custom prefix for PO number field (ZPL labels only). Up to 11 characters, including trailing spaces.
+     * Empty string indicates removal of default prefix.
+     * 
+     * <p>To use the default prefix, do not include this property.
      */
     @JsonIgnore
     public Optional<String> prefix() {
@@ -79,8 +81,8 @@ public class PoNumber {
     }
 
     /**
-     * Optional text to be printed on the shipping label for PO number. Up to 40 characters. If
-     * this is provided, reference_2 will be ignored.
+     * Optional text to be printed on the shipping label for PO number. Up to 40 characters. If this is
+     * provided, reference_2 will be ignored.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -108,9 +110,10 @@ public class PoNumber {
 
 
     /**
-     * Custom prefix for PO number field (ZPL labels only). Up to 11 characters, including trailing
-     * spaces. Empty string indicates removal of default prefix. To use the default prefix, do not include
-     * this property.
+     * Custom prefix for PO number field (ZPL labels only). Up to 11 characters, including trailing spaces.
+     * Empty string indicates removal of default prefix.
+     * 
+     * <p>To use the default prefix, do not include this property.
      */
     public PoNumber withPrefix(String prefix) {
         Utils.checkNotNull(prefix, "prefix");
@@ -120,9 +123,10 @@ public class PoNumber {
 
 
     /**
-     * Custom prefix for PO number field (ZPL labels only). Up to 11 characters, including trailing
-     * spaces. Empty string indicates removal of default prefix. To use the default prefix, do not include
-     * this property.
+     * Custom prefix for PO number field (ZPL labels only). Up to 11 characters, including trailing spaces.
+     * Empty string indicates removal of default prefix.
+     * 
+     * <p>To use the default prefix, do not include this property.
      */
     public PoNumber withPrefix(Optional<String> prefix) {
         Utils.checkNotNull(prefix, "prefix");
@@ -131,8 +135,8 @@ public class PoNumber {
     }
 
     /**
-     * Optional text to be printed on the shipping label for PO number. Up to 40 characters. If
-     * this is provided, reference_2 will be ignored.
+     * Optional text to be printed on the shipping label for PO number. Up to 40 characters. If this is
+     * provided, reference_2 will be ignored.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -147,8 +151,8 @@ public class PoNumber {
 
 
     /**
-     * Optional text to be printed on the shipping label for PO number. Up to 40 characters. If
-     * this is provided, reference_2 will be ignored.
+     * Optional text to be printed on the shipping label for PO number. Up to 40 characters. If this is
+     * provided, reference_2 will be ignored.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -228,9 +232,10 @@ public class PoNumber {
 
 
         /**
-         * Custom prefix for PO number field (ZPL labels only). Up to 11 characters, including trailing
-         * spaces. Empty string indicates removal of default prefix. To use the default prefix, do not include
-         * this property.
+         * Custom prefix for PO number field (ZPL labels only). Up to 11 characters, including trailing spaces.
+         * Empty string indicates removal of default prefix.
+         * 
+         * <p>To use the default prefix, do not include this property.
          */
         public Builder prefix(String prefix) {
             Utils.checkNotNull(prefix, "prefix");
@@ -239,9 +244,10 @@ public class PoNumber {
         }
 
         /**
-         * Custom prefix for PO number field (ZPL labels only). Up to 11 characters, including trailing
-         * spaces. Empty string indicates removal of default prefix. To use the default prefix, do not include
-         * this property.
+         * Custom prefix for PO number field (ZPL labels only). Up to 11 characters, including trailing spaces.
+         * Empty string indicates removal of default prefix.
+         * 
+         * <p>To use the default prefix, do not include this property.
          */
         public Builder prefix(Optional<String> prefix) {
             Utils.checkNotNull(prefix, "prefix");
@@ -251,8 +257,8 @@ public class PoNumber {
 
 
         /**
-         * Optional text to be printed on the shipping label for PO number. Up to 40 characters. If
-         * this is provided, reference_2 will be ignored.
+         * Optional text to be printed on the shipping label for PO number. Up to 40 characters. If this is
+         * provided, reference_2 will be ignored.
          * 
          * <p>**Carrier-Specific Constraints:**
          * | Carrier | Constraints |
@@ -266,8 +272,8 @@ public class PoNumber {
         }
 
         /**
-         * Optional text to be printed on the shipping label for PO number. Up to 40 characters. If
-         * this is provided, reference_2 will be ignored.
+         * Optional text to be printed on the shipping label for PO number. Up to 40 characters. If this is
+         * provided, reference_2 will be ignored.
          * 
          * <p>**Carrier-Specific Constraints:**
          * | Carrier | Constraints |

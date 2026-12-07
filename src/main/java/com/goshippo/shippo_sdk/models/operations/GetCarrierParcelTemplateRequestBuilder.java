@@ -8,12 +8,16 @@ import static com.goshippo.shippo_sdk.operations.Operations.RequestOperation;
 import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.operations.GetCarrierParcelTemplate;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
 import java.lang.String;
+import java.time.Duration;
+import java.util.Optional;
 
 public class GetCarrierParcelTemplateRequestBuilder {
 
     private String carrierParcelTemplateToken;
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -26,6 +30,18 @@ public class GetCarrierParcelTemplateRequestBuilder {
         this.carrierParcelTemplateToken = carrierParcelTemplateToken;
         return this;
     }
+                
+    public GetCarrierParcelTemplateRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public GetCarrierParcelTemplateRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
 
     private GetCarrierParcelTemplateRequest buildRequest() {
@@ -36,9 +52,12 @@ public class GetCarrierParcelTemplateRequestBuilder {
     }
 
     public GetCarrierParcelTemplateResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<GetCarrierParcelTemplateRequest, GetCarrierParcelTemplateResponse> operation
-              = new GetCarrierParcelTemplate.Sync(sdkConfiguration, _headers);
+              = new GetCarrierParcelTemplate.Sync(sdkConfiguration, options, _headers);
         GetCarrierParcelTemplateRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

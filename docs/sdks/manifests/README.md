@@ -3,7 +3,7 @@
 ## Overview
 
 A manifest is a single-page document with a barcode that carriers can scan to accept all packages into transit without the need to scan each item individually.
-They are close-outs of shipping labels of a certain day. Some carriers require manifests to  process the shipments.
+They are close-outs of shipping labels of a certain day. Some carriers require manifests to process the shipments.
 
 ### Available Operations
 
@@ -31,6 +31,7 @@ public class Application {
 
         Shippo sdk = Shippo.builder()
                 .shippoApiVersion("2018-02-08")
+                .shippoAccountId("<id>")
                 .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
             .build();
 
@@ -86,6 +87,7 @@ public class Application {
 
         Shippo sdk = Shippo.builder()
                 .shippoApiVersion("2018-02-08")
+                .shippoAccountId("<id>")
                 .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
             .build();
 
@@ -144,6 +146,7 @@ public class Application {
 
         Shippo sdk = Shippo.builder()
                 .shippoApiVersion("2018-02-08")
+                .shippoAccountId("<id>")
                 .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
             .build();
 

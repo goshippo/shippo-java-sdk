@@ -18,6 +18,7 @@ import com.goshippo.shippo_sdk.operations.CreateManifest;
 import com.goshippo.shippo_sdk.operations.GetManifest;
 import com.goshippo.shippo_sdk.operations.ListManifests;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import java.lang.Long;
 import java.lang.String;
 import java.util.Optional;
@@ -25,7 +26,7 @@ import java.util.Optional;
 /**
  * A manifest is a single-page document with a barcode that carriers can scan to accept all packages
  * into transit without the need to scan each item individually.
- * They are close-outs of shipping labels of a certain day. Some carriers require manifests to  process
+ * They are close-outs of shipping labels of a certain day. Some carriers require manifests to process
  * the shipments.
  */
 public class Manifests {
@@ -56,7 +57,7 @@ public class Manifests {
      * @throws RuntimeException subclass if the API call fails
      */
     public ListManifestsResponse listDirect() {
-        return list(Optional.empty(), Optional.empty());
+        return list(Optional.empty(), Optional.empty(), Optional.empty());
     }
 
     /**
@@ -70,6 +71,23 @@ public class Manifests {
      * @throws RuntimeException subclass if the API call fails
      */
     public ListManifestsResponse list(Optional<Long> page, Optional<Long> results) {
+        return list(page, results, Optional.empty());
+    }
+
+    /**
+     * List all manifests
+     * 
+     * <p>Returns a list of all manifest objects.
+     * 
+     * @param page The page number you want to select
+     * @param results The number of results to return per page (max 100, default 5)
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ListManifestsResponse list(
+            Optional<Long> page, Optional<Long> results,
+            Optional<Options> options) {
         ListManifestsRequest request =
             ListManifestsRequest
                 .builder()
@@ -77,7 +95,7 @@ public class Manifests {
                 .results(results)
                 .build();
         RequestOperation<ListManifestsRequest, ListManifestsResponse> operation
-              = new ListManifests.Sync(sdkConfiguration, _headers);
+              = new ListManifests.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -102,8 +120,22 @@ public class Manifests {
      * @throws RuntimeException subclass if the API call fails
      */
     public CreateManifestResponse create(ManifestCreateRequest request) {
+        return create(request, Optional.empty());
+    }
+
+    /**
+     * Create a new manifest
+     * 
+     * <p>Creates a new manifest object.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateManifestResponse create(ManifestCreateRequest request, Optional<Options> options) {
         RequestOperation<ManifestCreateRequest, CreateManifestResponse> operation
-              = new CreateManifest.Sync(sdkConfiguration, _headers);
+              = new CreateManifest.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -128,13 +160,27 @@ public class Manifests {
      * @throws RuntimeException subclass if the API call fails
      */
     public GetManifestResponse get(String manifestId) {
+        return get(manifestId, Optional.empty());
+    }
+
+    /**
+     * Retrieve a manifest
+     * 
+     * <p>Returns an existing manifest using an object ID.
+     * 
+     * @param manifestId Object ID of the manifest to update
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetManifestResponse get(String manifestId, Optional<Options> options) {
         GetManifestRequest request =
             GetManifestRequest
                 .builder()
                 .manifestId(manifestId)
                 .build();
         RequestOperation<GetManifestRequest, GetManifestResponse> operation
-              = new GetManifest.Sync(sdkConfiguration, _headers);
+              = new GetManifest.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

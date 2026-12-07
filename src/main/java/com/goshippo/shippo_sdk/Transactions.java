@@ -18,7 +18,9 @@ import com.goshippo.shippo_sdk.operations.CreateTransaction;
 import com.goshippo.shippo_sdk.operations.GetTransaction;
 import com.goshippo.shippo_sdk.operations.ListTransactions;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import java.lang.String;
+import java.util.Optional;
 
 /**
  * A transaction is the purchase of a shipping label from a shipping provider for a specific service.
@@ -89,8 +91,40 @@ public class Transactions {
      * @throws RuntimeException subclass if the API call fails
      */
     public ListTransactionsResponse list(ListTransactionsRequest request) {
+        return list(request, Optional.empty());
+    }
+
+    /**
+     * List all shipping labels
+     * 
+     * <p>Returns a list of all transaction objects.
+     * 
+     * <p>To filter results by creation date, use the optional query parameters below. Provided dates should
+     * be ISO 8601 UTC dates (timezone offsets are currently not supported).
+     * 
+     * <p>- `object_created_gt`: object(s) created after the provided date time
+     * - `object_created_gte`: object(s) created at or after the provided date time
+     * - `object_created_lt`: object(s) created before the provided date time
+     * - `object_created_lte`: object(s) created at or before the provided date time
+     * 
+     * <p>Provide at most one lower bound (`object_created_gt` or `object_created_gte`) and at most one upper
+     * bound (`object_created_lt` or `object_created_lte`) per request. Lower bounds must not be in the
+     * future.
+     * 
+     * <p>Date format examples: `2017-01-01`, `2017-01-01T03:30:30` (or `2017-01-01T03:30:30.5`),
+     * `2017-01-01T03:30:30Z`
+     * 
+     * <p>Example URL:
+     * `https://api.goshippo.com/transactions/?object_created_gte=2017-01-01T00:00:30&amp;object_created_lt=2017-04-01T00:00:30`
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ListTransactionsResponse list(ListTransactionsRequest request, Optional<Options> options) {
         RequestOperation<ListTransactionsRequest, ListTransactionsResponse> operation
-              = new ListTransactions.Sync(sdkConfiguration, _headers);
+              = new ListTransactions.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -123,8 +157,26 @@ public class Transactions {
      * @throws RuntimeException subclass if the API call fails
      */
     public CreateTransactionResponse create(CreateTransactionRequestBody request) {
+        return create(request, Optional.empty());
+    }
+
+    /**
+     * Create a shipping label
+     * 
+     * <p>Creates a new transaction object and purchases the shipping label using a rate object that has
+     * previously been created.
+     * 
+     * <p>Alternatively, creates a new transaction object and purchases the shipping label instantly using
+     * shipment details, an existing carrier account, and an existing service level token.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateTransactionResponse create(CreateTransactionRequestBody request, Optional<Options> options) {
         RequestOperation<CreateTransactionRequestBody, CreateTransactionResponse> operation
-              = new CreateTransaction.Sync(sdkConfiguration, _headers);
+              = new CreateTransaction.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -132,6 +184,12 @@ public class Transactions {
      * Retrieve a shipping label
      * 
      * <p>Returns an existing transaction using an object ID.
+     * Each call returns a new `label_url` with a new expiration time. Use this endpoint to get a new
+     * `label_url` when the `Expires` value on the current `label_url` is in the past. Send one call for
+     * each transaction.
+     * 
+     * <p>If the transaction `object_created` is more than one year ago, this endpoint does not return a new
+     * `label_url`.
      * 
      * @return The call builder
      */
@@ -143,19 +201,45 @@ public class Transactions {
      * Retrieve a shipping label
      * 
      * <p>Returns an existing transaction using an object ID.
+     * Each call returns a new `label_url` with a new expiration time. Use this endpoint to get a new
+     * `label_url` when the `Expires` value on the current `label_url` is in the past. Send one call for
+     * each transaction.
+     * 
+     * <p>If the transaction `object_created` is more than one year ago, this endpoint does not return a new
+     * `label_url`.
      * 
      * @param transactionId Object ID of the transaction to update
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
     public GetTransactionResponse get(String transactionId) {
+        return get(transactionId, Optional.empty());
+    }
+
+    /**
+     * Retrieve a shipping label
+     * 
+     * <p>Returns an existing transaction using an object ID.
+     * Each call returns a new `label_url` with a new expiration time. Use this endpoint to get a new
+     * `label_url` when the `Expires` value on the current `label_url` is in the past. Send one call for
+     * each transaction.
+     * 
+     * <p>If the transaction `object_created` is more than one year ago, this endpoint does not return a new
+     * `label_url`.
+     * 
+     * @param transactionId Object ID of the transaction to update
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetTransactionResponse get(String transactionId, Optional<Options> options) {
         GetTransactionRequest request =
             GetTransactionRequest
                 .builder()
                 .transactionId(transactionId)
                 .build();
         RequestOperation<GetTransactionRequest, GetTransactionResponse> operation
-              = new GetTransaction.Sync(sdkConfiguration, _headers);
+              = new GetTransaction.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

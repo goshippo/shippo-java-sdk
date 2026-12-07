@@ -8,12 +8,16 @@ import static com.goshippo.shippo_sdk.operations.Operations.RequestOperation;
 import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.operations.ValidateAddress;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
 import java.lang.String;
+import java.time.Duration;
+import java.util.Optional;
 
 public class ValidateAddressRequestBuilder {
 
     private String addressId;
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -26,6 +30,18 @@ public class ValidateAddressRequestBuilder {
         this.addressId = addressId;
         return this;
     }
+                
+    public ValidateAddressRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public ValidateAddressRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
 
     private ValidateAddressRequest buildRequest() {
@@ -36,9 +52,12 @@ public class ValidateAddressRequestBuilder {
     }
 
     public ValidateAddressResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<ValidateAddressRequest, ValidateAddressResponse> operation
-              = new ValidateAddress.Sync(sdkConfiguration, _headers);
+              = new ValidateAddress.Sync(sdkConfiguration, options, _headers);
         ValidateAddressRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

@@ -8,12 +8,16 @@ import static com.goshippo.shippo_sdk.operations.Operations.RequestOperation;
 import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.operations.GetShippoAccount;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
 import java.lang.String;
+import java.time.Duration;
+import java.util.Optional;
 
 public class GetShippoAccountRequestBuilder {
 
     private String shippoAccountId;
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -26,6 +30,18 @@ public class GetShippoAccountRequestBuilder {
         this.shippoAccountId = shippoAccountId;
         return this;
     }
+                
+    public GetShippoAccountRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public GetShippoAccountRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
 
     private GetShippoAccountRequest buildRequest() {
@@ -36,9 +52,12 @@ public class GetShippoAccountRequestBuilder {
     }
 
     public GetShippoAccountResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<GetShippoAccountRequest, GetShippoAccountResponse> operation
-              = new GetShippoAccount.Sync(sdkConfiguration, _headers);
+              = new GetShippoAccount.Sync(sdkConfiguration, options, _headers);
         GetShippoAccountRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

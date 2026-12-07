@@ -9,11 +9,15 @@ import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.models.components.ConnectExistingOwnAccountRequest;
 import com.goshippo.shippo_sdk.operations.CreateCarrierAccount;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
+import java.time.Duration;
+import java.util.Optional;
 
 public class CreateCarrierAccountRequestBuilder {
 
     private ConnectExistingOwnAccountRequest request;
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -26,11 +30,26 @@ public class CreateCarrierAccountRequestBuilder {
         this.request = request;
         return this;
     }
+                
+    public CreateCarrierAccountRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public CreateCarrierAccountRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
     public CreateCarrierAccountResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<ConnectExistingOwnAccountRequest, CreateCarrierAccountResponse> operation
-              = new CreateCarrierAccount.Sync(sdkConfiguration, _headers);
+              = new CreateCarrierAccount.Sync(sdkConfiguration, options, _headers);
 
         return operation.handleResponse(operation.doRequest(request));
     }

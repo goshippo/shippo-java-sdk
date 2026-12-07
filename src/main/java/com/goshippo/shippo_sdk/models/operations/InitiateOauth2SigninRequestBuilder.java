@@ -8,8 +8,10 @@ import static com.goshippo.shippo_sdk.operations.Operations.RequestOperation;
 import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.operations.InitiateOauth2Signin;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
 import java.lang.String;
+import java.time.Duration;
 import java.util.Optional;
 
 public class InitiateOauth2SigninRequestBuilder {
@@ -17,6 +19,7 @@ public class InitiateOauth2SigninRequestBuilder {
     private String carrierAccountObjectId;
     private String redirectUri;
     private Optional<String> state = Optional.empty();
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -47,6 +50,18 @@ public class InitiateOauth2SigninRequestBuilder {
         this.state = state;
         return this;
     }
+                
+    public InitiateOauth2SigninRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public InitiateOauth2SigninRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
 
     private InitiateOauth2SigninRequest buildRequest() {
@@ -59,9 +74,12 @@ public class InitiateOauth2SigninRequestBuilder {
     }
 
     public InitiateOauth2SigninResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<InitiateOauth2SigninRequest, InitiateOauth2SigninResponse> operation
-              = new InitiateOauth2Signin.Sync(sdkConfiguration, _headers);
+              = new InitiateOauth2Signin.Sync(sdkConfiguration, options, _headers);
         InitiateOauth2SigninRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

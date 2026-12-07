@@ -36,6 +36,7 @@ import com.goshippo.shippo_sdk.operations.ListCarrierAccounts;
 import com.goshippo.shippo_sdk.operations.RegisterCarrierAccount;
 import com.goshippo.shippo_sdk.operations.UpdateCarrierAccount;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import java.lang.String;
 import java.util.Optional;
 
@@ -88,8 +89,30 @@ public class CarrierAccounts {
      * @throws RuntimeException subclass if the API call fails
      */
     public ListCarrierAccountsResponse list(ListCarrierAccountsRequest request) {
+        return list(request, Optional.empty());
+    }
+
+    /**
+     * List all carrier accounts
+     * 
+     * <p>Returns a list of all carrier accounts connected to your Shippo account. These carrier accounts
+     * include both Shippo carrier accounts and your own carrier accounts that you have connected to your
+     * Shippo account.
+     * 
+     * <p>Additionally, you can get information about the service levels associated with each carrier account
+     * by passing in the `?service_levels=true` query parameter.
+     * Using it appends the property `service_levels` to each carrier account.
+     * By default, if the query parameter is omitted, the `service_levels` property will not be included in
+     * the response.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ListCarrierAccountsResponse list(ListCarrierAccountsRequest request, Optional<Options> options) {
         RequestOperation<ListCarrierAccountsRequest, ListCarrierAccountsResponse> operation
-              = new ListCarrierAccounts.Sync(sdkConfiguration, _headers);
+              = new ListCarrierAccounts.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -114,8 +137,22 @@ public class CarrierAccounts {
      * @throws RuntimeException subclass if the API call fails
      */
     public CreateCarrierAccountResponse create(ConnectExistingOwnAccountRequest request) {
+        return create(request, Optional.empty());
+    }
+
+    /**
+     * Create a new carrier account
+     * 
+     * <p>Creates a new carrier account or connects an existing carrier account to the Shippo account.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateCarrierAccountResponse create(ConnectExistingOwnAccountRequest request, Optional<Options> options) {
         RequestOperation<ConnectExistingOwnAccountRequest, CreateCarrierAccountResponse> operation
-              = new CreateCarrierAccount.Sync(sdkConfiguration, _headers);
+              = new CreateCarrierAccount.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -140,13 +177,27 @@ public class CarrierAccounts {
      * @throws RuntimeException subclass if the API call fails
      */
     public GetCarrierAccountResponse get(String carrierAccountId) {
+        return get(carrierAccountId, Optional.empty());
+    }
+
+    /**
+     * Retrieve a carrier account
+     * 
+     * <p>Returns an existing carrier account using an object ID.
+     * 
+     * @param carrierAccountId Object ID of the carrier account
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetCarrierAccountResponse get(String carrierAccountId, Optional<Options> options) {
         GetCarrierAccountRequest request =
             GetCarrierAccountRequest
                 .builder()
                 .carrierAccountId(carrierAccountId)
                 .build();
         RequestOperation<GetCarrierAccountRequest, GetCarrierAccountResponse> operation
-              = new GetCarrierAccount.Sync(sdkConfiguration, _headers);
+              = new GetCarrierAccount.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -173,7 +224,7 @@ public class CarrierAccounts {
      * @throws RuntimeException subclass if the API call fails
      */
     public UpdateCarrierAccountResponse update(String carrierAccountId) {
-        return update(carrierAccountId, Optional.empty());
+        return update(carrierAccountId, Optional.empty(), Optional.empty());
     }
 
     /**
@@ -188,6 +239,24 @@ public class CarrierAccounts {
      * @throws RuntimeException subclass if the API call fails
      */
     public UpdateCarrierAccountResponse update(String carrierAccountId, Optional<? extends CarrierAccountBase> carrierAccountBase) {
+        return update(carrierAccountId, carrierAccountBase, Optional.empty());
+    }
+
+    /**
+     * Update a carrier account
+     * 
+     * <p>Updates an existing carrier account object. The account_id and carrier can't be updated. This is
+     * because they form the unique identifier together.
+     * 
+     * @param carrierAccountId Object ID of the carrier account
+     * @param carrierAccountBase 
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public UpdateCarrierAccountResponse update(
+            String carrierAccountId, Optional<? extends CarrierAccountBase> carrierAccountBase,
+            Optional<Options> options) {
         UpdateCarrierAccountRequest request =
             UpdateCarrierAccountRequest
                 .builder()
@@ -195,7 +264,7 @@ public class CarrierAccounts {
                 .carrierAccountBase(carrierAccountBase)
                 .build();
         RequestOperation<UpdateCarrierAccountRequest, UpdateCarrierAccountResponse> operation
-              = new UpdateCarrierAccount.Sync(sdkConfiguration, _headers);
+              = new UpdateCarrierAccount.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -223,7 +292,8 @@ public class CarrierAccounts {
      * @throws RuntimeException subclass if the API call fails
      */
     public InitiateOauth2SigninResponse initiateOauth2Signin(String carrierAccountObjectId, String redirectUri) {
-        return initiateOauth2Signin(carrierAccountObjectId, redirectUri, Optional.empty());
+        return initiateOauth2Signin(carrierAccountObjectId, redirectUri, Optional.empty(),
+            Optional.empty());
     }
 
     /**
@@ -241,6 +311,26 @@ public class CarrierAccounts {
     public InitiateOauth2SigninResponse initiateOauth2Signin(
             String carrierAccountObjectId, String redirectUri,
             Optional<String> state) {
+        return initiateOauth2Signin(carrierAccountObjectId, redirectUri, state,
+            Optional.empty());
+    }
+
+    /**
+     * Connect an existing carrier account using OAuth 2.0
+     * 
+     * <p>Used by client applications to setup or reconnect an existing carrier account with carriers that
+     * support OAuth 2.0
+     * 
+     * @param carrierAccountObjectId The carrier account ID (UUID) to start a signin process.
+     * @param redirectUri Callback URL. The URL that tells the authorization server where to send the user back to after they approve the request.
+     * @param state A random string generated by the consuming application and included in the request to prevent CSRF attacks. The consuming application checks that the same value is returned after the user authorizes Shippo.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public InitiateOauth2SigninResponse initiateOauth2Signin(
+            String carrierAccountObjectId, String redirectUri,
+            Optional<String> state, Optional<Options> options) {
         InitiateOauth2SigninRequest request =
             InitiateOauth2SigninRequest
                 .builder()
@@ -249,7 +339,7 @@ public class CarrierAccounts {
                 .state(state)
                 .build();
         RequestOperation<InitiateOauth2SigninRequest, InitiateOauth2SigninResponse> operation
-              = new InitiateOauth2Signin.Sync(sdkConfiguration, _headers);
+              = new InitiateOauth2Signin.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -274,8 +364,22 @@ public class CarrierAccounts {
      * @throws RuntimeException subclass if the API call fails
      */
     public RegisterCarrierAccountResponse register(RegisterCarrierAccountRequestBody request) {
+        return register(request, Optional.empty());
+    }
+
+    /**
+     * Add a Shippo carrier account
+     * 
+     * <p>Adds a Shippo carrier account
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public RegisterCarrierAccountResponse register(RegisterCarrierAccountRequestBody request, Optional<Options> options) {
         RequestOperation<RegisterCarrierAccountRequestBody, RegisterCarrierAccountResponse> operation
-              = new RegisterCarrierAccount.Sync(sdkConfiguration, _headers);
+              = new RegisterCarrierAccount.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -300,13 +404,27 @@ public class CarrierAccounts {
      * @throws RuntimeException subclass if the API call fails
      */
     public GetCarrierRegistrationStatusResponse getRegistrationStatus(Carrier carrier) {
+        return getRegistrationStatus(carrier, Optional.empty());
+    }
+
+    /**
+     * Get Carrier Registration status
+     * 
+     * <p>Returns the registration status for the given account for the given carrier
+     * 
+     * @param carrier filter by specific carrier
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetCarrierRegistrationStatusResponse getRegistrationStatus(Carrier carrier, Optional<Options> options) {
         GetCarrierRegistrationStatusRequest request =
             GetCarrierRegistrationStatusRequest
                 .builder()
                 .carrier(carrier)
                 .build();
         RequestOperation<GetCarrierRegistrationStatusRequest, GetCarrierRegistrationStatusResponse> operation
-              = new GetCarrierRegistrationStatus.Sync(sdkConfiguration, _headers);
+              = new GetCarrierRegistrationStatus.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

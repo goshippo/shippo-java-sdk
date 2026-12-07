@@ -30,7 +30,7 @@ generation:
     generateNewTests: false
     skipResponseBodyAssertions: false
 java:
-  version: 1.0.0-beta.8
+  version: 1.0.0-beta.9
   additionalDependencies: []
   additionalPlugins:
     - id 'org.jreleaser' version '1.15.0'
@@ -45,6 +45,7 @@ java:
   enableFormatting: false
   enableSlf4jLogging: false
   enableStreamingUploads: false
+  enforceOperationTimeout: false
   explicitDocImports: false
   externalDocs:
     url: https://github.com/goshippo/shippo-java-sdk

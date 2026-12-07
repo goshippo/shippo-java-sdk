@@ -26,6 +26,7 @@ import com.goshippo.shippo_sdk.operations.DeleteDefaultParcelTemplate;
 import com.goshippo.shippo_sdk.operations.GetDefaultParcelTemplate;
 import com.goshippo.shippo_sdk.operations.UpdateDefaultParcelTemplate;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import java.lang.String;
 import java.util.List;
 import java.util.Optional;
@@ -58,10 +59,9 @@ public class RatesAtCheckout {
     /**
      * Generate a live rates request
      * 
-     * <p>Initiates a live rates request. Include either the object ID for
-     * an existing address record or a fully formed address object when entering
-     * an address value. You can also enter the object ID of an existing user parcel
-     * template or a fully formed user parcel template object as the parcel value.
+     * <p>Initiates a live rates request. Include either the object ID for an existing address record or a
+     * fully formed address object when entering an address value. You can also enter the object ID of an
+     * existing user parcel template or a fully formed user parcel template object as the parcel value.
      * 
      * @return The call builder
      */
@@ -72,37 +72,29 @@ public class RatesAtCheckout {
     /**
      * Generate a live rates request
      * 
-     * <p>Initiates a live rates request. Include either the object ID for
-     * an existing address record or a fully formed address object when entering
-     * an address value. You can also enter the object ID of an existing user parcel
-     * template or a fully formed user parcel template object as the parcel value.
+     * <p>Initiates a live rates request. Include either the object ID for an existing address record or a
+     * fully formed address object when entering an address value. You can also enter the object ID of an
+     * existing user parcel template or a fully formed user parcel template object as the parcel value.
      * 
-     * @param addressTo The recipient address, which includes the recipient's name, company name, street address, city, state, zip code, 
-     *         country, phone number, and email address (strings). Special characters should not be included in 
-     *         any address element, especially name, company, and email.
+     * @param addressTo The recipient address, which includes the recipient's name, company name, street address, city, state, zip code, country, phone number, and email address (strings). Special characters should not be included in any address element, especially name, company, and email.
      * @param lineItems 
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
     public CreateLiveRateResponse create(LiveRateCreateRequestAddressTo addressTo, List<LineItem> lineItems) {
         return create(Optional.empty(), addressTo, lineItems,
-            Optional.empty());
+            Optional.empty(), Optional.empty());
     }
 
     /**
      * Generate a live rates request
      * 
-     * <p>Initiates a live rates request. Include either the object ID for
-     * an existing address record or a fully formed address object when entering
-     * an address value. You can also enter the object ID of an existing user parcel
-     * template or a fully formed user parcel template object as the parcel value.
+     * <p>Initiates a live rates request. Include either the object ID for an existing address record or a
+     * fully formed address object when entering an address value. You can also enter the object ID of an
+     * existing user parcel template or a fully formed user parcel template object as the parcel value.
      * 
-     * @param addressFrom The sender address, which includes your name, company name, street address, city, state, zip code, 
-     *         country, phone number, and email address (strings). Special characters should not be included in 
-     *         any address element, especially name, company, and email.
-     * @param addressTo The recipient address, which includes the recipient's name, company name, street address, city, state, zip code, 
-     *         country, phone number, and email address (strings). Special characters should not be included in 
-     *         any address element, especially name, company, and email.
+     * @param addressFrom The sender address, which includes your name, company name, street address, city, state, zip code, country, phone number, and email address (strings). Special characters should not be included in any address element, especially name, company, and email.
+     * @param addressTo The recipient address, which includes the recipient's name, company name, street address, city, state, zip code, country, phone number, and email address (strings). Special characters should not be included in any address element, especially name, company, and email.
      * @param lineItems 
      * @param parcel Object ID for an existing User Parcel Template OR a fully formed Parcel object.
      * @return The response from the API call
@@ -111,6 +103,29 @@ public class RatesAtCheckout {
     public CreateLiveRateResponse create(
             Optional<? extends LiveRateCreateRequestAddressFrom> addressFrom, LiveRateCreateRequestAddressTo addressTo,
             List<LineItem> lineItems, Optional<? extends LiveRateCreateRequestParcel> parcel) {
+        return create(addressFrom, addressTo, lineItems,
+            parcel, Optional.empty());
+    }
+
+    /**
+     * Generate a live rates request
+     * 
+     * <p>Initiates a live rates request. Include either the object ID for an existing address record or a
+     * fully formed address object when entering an address value. You can also enter the object ID of an
+     * existing user parcel template or a fully formed user parcel template object as the parcel value.
+     * 
+     * @param addressFrom The sender address, which includes your name, company name, street address, city, state, zip code, country, phone number, and email address (strings). Special characters should not be included in any address element, especially name, company, and email.
+     * @param addressTo The recipient address, which includes the recipient's name, company name, street address, city, state, zip code, country, phone number, and email address (strings). Special characters should not be included in any address element, especially name, company, and email.
+     * @param lineItems 
+     * @param parcel Object ID for an existing User Parcel Template OR a fully formed Parcel object.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateLiveRateResponse create(
+            Optional<? extends LiveRateCreateRequestAddressFrom> addressFrom, LiveRateCreateRequestAddressTo addressTo,
+            List<LineItem> lineItems, Optional<? extends LiveRateCreateRequestParcel> parcel,
+            Optional<Options> options) {
         LiveRateCreateRequest request =
             LiveRateCreateRequest
                 .builder()
@@ -120,7 +135,7 @@ public class RatesAtCheckout {
                 .parcel(parcel)
                 .build();
         RequestOperation<LiveRateCreateRequest, CreateLiveRateResponse> operation
-              = new CreateLiveRate.Sync(sdkConfiguration, _headers);
+              = new CreateLiveRate.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -144,12 +159,25 @@ public class RatesAtCheckout {
      * @throws RuntimeException subclass if the API call fails
      */
     public GetDefaultParcelTemplateResponse getDefaultParcelTemplateDirect() {
+        return getDefaultParcelTemplate(Optional.empty());
+    }
+
+    /**
+     * Show current default parcel template
+     * 
+     * <p>Retrieve and display the currently configured default parcel template for live rates.
+     * 
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetDefaultParcelTemplateResponse getDefaultParcelTemplate(Optional<Options> options) {
         GetDefaultParcelTemplateRequest request =
             GetDefaultParcelTemplateRequest
                 .builder()
                 .build();
         RequestOperation<GetDefaultParcelTemplateRequest, GetDefaultParcelTemplateResponse> operation
-              = new GetDefaultParcelTemplate.Sync(sdkConfiguration, _headers);
+              = new GetDefaultParcelTemplate.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -175,7 +203,7 @@ public class RatesAtCheckout {
      * @throws RuntimeException subclass if the API call fails
      */
     public UpdateDefaultParcelTemplateResponse updateDefaultParcelTemplateDirect() {
-        return updateDefaultParcelTemplate(Optional.empty());
+        return updateDefaultParcelTemplate(Optional.empty(), Optional.empty());
     }
 
     /**
@@ -189,13 +217,28 @@ public class RatesAtCheckout {
      * @throws RuntimeException subclass if the API call fails
      */
     public UpdateDefaultParcelTemplateResponse updateDefaultParcelTemplate(Optional<String> objectId) {
+        return updateDefaultParcelTemplate(objectId, Optional.empty());
+    }
+
+    /**
+     * Update default parcel template
+     * 
+     * <p>Update the currently configured default parcel template for live rates. The object_id in the request
+     * payload should identify the user parcel template to be the new default.
+     * 
+     * @param objectId 
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public UpdateDefaultParcelTemplateResponse updateDefaultParcelTemplate(Optional<String> objectId, Optional<Options> options) {
         DefaultParcelTemplateUpdateRequest request =
             DefaultParcelTemplateUpdateRequest
                 .builder()
                 .objectId(objectId)
                 .build();
         RequestOperation<DefaultParcelTemplateUpdateRequest, UpdateDefaultParcelTemplateResponse> operation
-              = new UpdateDefaultParcelTemplate.Sync(sdkConfiguration, _headers);
+              = new UpdateDefaultParcelTemplate.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -219,12 +262,25 @@ public class RatesAtCheckout {
      * @throws RuntimeException subclass if the API call fails
      */
     public DeleteDefaultParcelTemplateResponse deleteDefaultParcelTemplateDirect() {
+        return deleteDefaultParcelTemplate(Optional.empty());
+    }
+
+    /**
+     * Clear current default parcel template
+     * 
+     * <p>Clears the currently configured default parcel template for live rates.
+     * 
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public DeleteDefaultParcelTemplateResponse deleteDefaultParcelTemplate(Optional<Options> options) {
         DeleteDefaultParcelTemplateRequest request =
             DeleteDefaultParcelTemplateRequest
                 .builder()
                 .build();
         RequestOperation<DeleteDefaultParcelTemplateRequest, DeleteDefaultParcelTemplateResponse> operation
-              = new DeleteDefaultParcelTemplate.Sync(sdkConfiguration, _headers);
+              = new DeleteDefaultParcelTemplate.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

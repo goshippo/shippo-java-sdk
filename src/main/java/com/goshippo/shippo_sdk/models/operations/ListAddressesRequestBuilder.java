@@ -10,8 +10,10 @@ import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.operations.ListAddresses;
 import com.goshippo.shippo_sdk.utils.Headers;
 import com.goshippo.shippo_sdk.utils.LazySingletonValue;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
 import java.lang.Long;
+import java.time.Duration;
 import java.util.Optional;
 
 public class ListAddressesRequestBuilder {
@@ -24,6 +26,7 @@ public class ListAddressesRequestBuilder {
                             "results",
                             "5",
                             new TypeReference<Optional<Long>>() {});
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -54,6 +57,18 @@ public class ListAddressesRequestBuilder {
         this.results = results;
         return this;
     }
+                
+    public ListAddressesRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public ListAddressesRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
 
     private ListAddressesRequest buildRequest() {
@@ -71,9 +86,12 @@ public class ListAddressesRequestBuilder {
     }
 
     public ListAddressesResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<ListAddressesRequest, ListAddressesResponse> operation
-              = new ListAddresses.Sync(sdkConfiguration, _headers);
+              = new ListAddresses.Sync(sdkConfiguration, options, _headers);
         ListAddressesRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

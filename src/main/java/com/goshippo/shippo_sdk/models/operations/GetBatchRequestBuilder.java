@@ -10,9 +10,11 @@ import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.operations.GetBatch;
 import com.goshippo.shippo_sdk.utils.Headers;
 import com.goshippo.shippo_sdk.utils.LazySingletonValue;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
 import java.lang.Long;
 import java.lang.String;
+import java.time.Duration;
 import java.util.Optional;
 
 public class GetBatchRequestBuilder {
@@ -26,6 +28,7 @@ public class GetBatchRequestBuilder {
                             "results",
                             "5",
                             new TypeReference<Optional<Long>>() {});
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -62,6 +65,18 @@ public class GetBatchRequestBuilder {
         this.results = results;
         return this;
     }
+                
+    public GetBatchRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public GetBatchRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
 
     private GetBatchRequest buildRequest() {
@@ -80,9 +95,12 @@ public class GetBatchRequestBuilder {
     }
 
     public GetBatchResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<GetBatchRequest, GetBatchResponse> operation
-              = new GetBatch.Sync(sdkConfiguration, _headers);
+              = new GetBatch.Sync(sdkConfiguration, options, _headers);
         GetBatchRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

@@ -10,9 +10,11 @@ import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.operations.ListShipmentRatesByCurrencyCode;
 import com.goshippo.shippo_sdk.utils.Headers;
 import com.goshippo.shippo_sdk.utils.LazySingletonValue;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
 import java.lang.Long;
 import java.lang.String;
+import java.time.Duration;
 import java.util.Optional;
 
 public class ListShipmentRatesByCurrencyCodeRequestBuilder {
@@ -27,6 +29,7 @@ public class ListShipmentRatesByCurrencyCodeRequestBuilder {
                             "results",
                             "25",
                             new TypeReference<Optional<Long>>() {});
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -69,6 +72,18 @@ public class ListShipmentRatesByCurrencyCodeRequestBuilder {
         this.results = results;
         return this;
     }
+                
+    public ListShipmentRatesByCurrencyCodeRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public ListShipmentRatesByCurrencyCodeRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
 
     private ListShipmentRatesByCurrencyCodeRequest buildRequest() {
@@ -91,9 +106,12 @@ public class ListShipmentRatesByCurrencyCodeRequestBuilder {
     }
 
     public ListShipmentRatesByCurrencyCodeResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<ListShipmentRatesByCurrencyCodeRequest, ListShipmentRatesByCurrencyCodeResponse> operation
-              = new ListShipmentRatesByCurrencyCode.Sync(sdkConfiguration, _headers);
+              = new ListShipmentRatesByCurrencyCode.Sync(sdkConfiguration, options, _headers);
         ListShipmentRatesByCurrencyCodeRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));
