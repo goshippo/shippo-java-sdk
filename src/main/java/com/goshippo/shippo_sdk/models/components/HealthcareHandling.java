@@ -18,8 +18,7 @@ import java.util.Optional;
  * HealthcareHandling
  * 
  * <p>Requests the carrier's healthcare handling program, where the carrier offers one. The rate returned
- * keeps the carrier's
- * regular service level token.
+ * keeps the carrier's regular service level token.
  * 
  * <p>**Carrier-Specific Constraints:**
  * | Carrier | Constraints |

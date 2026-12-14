@@ -18,14 +18,14 @@ import com.goshippo.shippo_sdk.operations.CreateCustomsDeclaration;
 import com.goshippo.shippo_sdk.operations.GetCustomsDeclaration;
 import com.goshippo.shippo_sdk.operations.ListCustomsDeclarations;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import java.lang.Long;
 import java.lang.String;
 import java.util.Optional;
 
 /**
  * Customs declarations are relevant information, including one or multiple customs items, you need to
- * provide for
- * customs clearance for your international shipments.
+ * provide for customs clearance for your international shipments.
  */
 public class CustomsDeclarations {
     private static final Headers _headers = Headers.EMPTY;
@@ -55,7 +55,7 @@ public class CustomsDeclarations {
      * @throws RuntimeException subclass if the API call fails
      */
     public ListCustomsDeclarationsResponse listDirect() {
-        return list(Optional.empty(), Optional.empty());
+        return list(Optional.empty(), Optional.empty(), Optional.empty());
     }
 
     /**
@@ -69,6 +69,23 @@ public class CustomsDeclarations {
      * @throws RuntimeException subclass if the API call fails
      */
     public ListCustomsDeclarationsResponse list(Optional<Long> page, Optional<Long> results) {
+        return list(page, results, Optional.empty());
+    }
+
+    /**
+     * List all customs declarations
+     * 
+     * <p>Returns a list of all customs declaration objects
+     * 
+     * @param page The page number you want to select
+     * @param results The number of results to return per page (max 100, default 5)
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ListCustomsDeclarationsResponse list(
+            Optional<Long> page, Optional<Long> results,
+            Optional<Options> options) {
         ListCustomsDeclarationsRequest request =
             ListCustomsDeclarationsRequest
                 .builder()
@@ -76,7 +93,7 @@ public class CustomsDeclarations {
                 .results(results)
                 .build();
         RequestOperation<ListCustomsDeclarationsRequest, ListCustomsDeclarationsResponse> operation
-              = new ListCustomsDeclarations.Sync(sdkConfiguration, _headers);
+              = new ListCustomsDeclarations.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -101,8 +118,22 @@ public class CustomsDeclarations {
      * @throws RuntimeException subclass if the API call fails
      */
     public CreateCustomsDeclarationResponse create(CustomsDeclarationCreateRequest request) {
+        return create(request, Optional.empty());
+    }
+
+    /**
+     * Create a new customs declaration
+     * 
+     * <p>Creates a new customs declaration object
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateCustomsDeclarationResponse create(CustomsDeclarationCreateRequest request, Optional<Options> options) {
         RequestOperation<CustomsDeclarationCreateRequest, CreateCustomsDeclarationResponse> operation
-              = new CreateCustomsDeclaration.Sync(sdkConfiguration, _headers);
+              = new CreateCustomsDeclaration.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -127,7 +158,7 @@ public class CustomsDeclarations {
      * @throws RuntimeException subclass if the API call fails
      */
     public GetCustomsDeclarationResponse get(String customsDeclarationId) {
-        return get(customsDeclarationId, Optional.empty());
+        return get(customsDeclarationId, Optional.empty(), Optional.empty());
     }
 
     /**
@@ -141,6 +172,23 @@ public class CustomsDeclarations {
      * @throws RuntimeException subclass if the API call fails
      */
     public GetCustomsDeclarationResponse get(String customsDeclarationId, Optional<Long> page) {
+        return get(customsDeclarationId, page, Optional.empty());
+    }
+
+    /**
+     * Retrieve a customs declaration
+     * 
+     * <p>Returns an existing customs declaration using an object ID
+     * 
+     * @param customsDeclarationId Object ID of the customs declaration
+     * @param page The page number you want to select
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetCustomsDeclarationResponse get(
+            String customsDeclarationId, Optional<Long> page,
+            Optional<Options> options) {
         GetCustomsDeclarationRequest request =
             GetCustomsDeclarationRequest
                 .builder()
@@ -148,7 +196,7 @@ public class CustomsDeclarations {
                 .page(page)
                 .build();
         RequestOperation<GetCustomsDeclarationRequest, GetCustomsDeclarationResponse> operation
-              = new GetCustomsDeclaration.Sync(sdkConfiguration, _headers);
+              = new GetCustomsDeclaration.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

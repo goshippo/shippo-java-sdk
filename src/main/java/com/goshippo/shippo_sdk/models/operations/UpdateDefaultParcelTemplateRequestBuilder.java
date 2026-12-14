@@ -9,13 +9,16 @@ import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.models.components.DefaultParcelTemplateUpdateRequest;
 import com.goshippo.shippo_sdk.operations.UpdateDefaultParcelTemplate;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
 import java.lang.String;
+import java.time.Duration;
 import java.util.Optional;
 
 public class UpdateDefaultParcelTemplateRequestBuilder {
 
     private Optional<String> objectId = Optional.empty();
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -34,6 +37,18 @@ public class UpdateDefaultParcelTemplateRequestBuilder {
         this.objectId = objectId;
         return this;
     }
+                
+    public UpdateDefaultParcelTemplateRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public UpdateDefaultParcelTemplateRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
 
     private DefaultParcelTemplateUpdateRequest buildRequest() {
@@ -44,9 +59,12 @@ public class UpdateDefaultParcelTemplateRequestBuilder {
     }
 
     public UpdateDefaultParcelTemplateResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<DefaultParcelTemplateUpdateRequest, UpdateDefaultParcelTemplateResponse> operation
-              = new UpdateDefaultParcelTemplate.Sync(sdkConfiguration, _headers);
+              = new UpdateDefaultParcelTemplate.Sync(sdkConfiguration, options, _headers);
         DefaultParcelTemplateUpdateRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

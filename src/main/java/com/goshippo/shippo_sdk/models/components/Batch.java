@@ -37,8 +37,8 @@ public class Batch {
 
     /**
      * Print format of the [label](https://docs.goshippo.com/docs/shipments/shippinglabelsizes/). If empty,
-     * will use the default format set from
-     * [the Shippo dashboard.](https://apps.goshippo.com/settings/labels)
+     * will use the default format set from [the Shippo
+     * dashboard.](https://apps.goshippo.com/settings/labels)
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("label_filetype")
@@ -57,7 +57,19 @@ public class Batch {
     private BatchShipmentPaginatedList batchShipments;
 
     /**
-     * An array of URLs each pointing to a merged file of 100 labels each
+     * An array of URLs each pointing to a merged file of 100 labels each.
+     * Each file is a PDF file or a ZIP file. The `label_filetype` of the batch and the label formats in
+     * the batch set the file type.
+     * The file extension in the URL path (`.pdf` or `.zip`) gives the file type.
+     * 
+     * <p>Each URL expires. The `Expires` query parameter gives the expiration time as a Unix timestamp in
+     * seconds.
+     * Before you download a file, compare `Expires` with the current time.
+     * If `Expires` is in the past, read the `object_created` value of the batch.
+     * If `object_created` is more than one year ago, the file is no longer available. Do not call `GET
+     * /batches/{BatchId}`.
+     * If `object_created` is less than one year ago, call `GET /batches/{BatchId}` to get new `label_url`
+     * values.
      */
     @JsonProperty("label_url")
     private List<String> labelUrl;
@@ -192,8 +204,8 @@ public class Batch {
 
     /**
      * Print format of the [label](https://docs.goshippo.com/docs/shipments/shippinglabelsizes/). If empty,
-     * will use the default format set from
-     * [the Shippo dashboard.](https://apps.goshippo.com/settings/labels)
+     * will use the default format set from [the Shippo
+     * dashboard.](https://apps.goshippo.com/settings/labels)
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -216,7 +228,19 @@ public class Batch {
     }
 
     /**
-     * An array of URLs each pointing to a merged file of 100 labels each
+     * An array of URLs each pointing to a merged file of 100 labels each.
+     * Each file is a PDF file or a ZIP file. The `label_filetype` of the batch and the label formats in
+     * the batch set the file type.
+     * The file extension in the URL path (`.pdf` or `.zip`) gives the file type.
+     * 
+     * <p>Each URL expires. The `Expires` query parameter gives the expiration time as a Unix timestamp in
+     * seconds.
+     * Before you download a file, compare `Expires` with the current time.
+     * If `Expires` is in the past, read the `object_created` value of the batch.
+     * If `object_created` is more than one year ago, the file is no longer available. Do not call `GET
+     * /batches/{BatchId}`.
+     * If `object_created` is less than one year ago, call `GET /batches/{BatchId}` to get new `label_url`
+     * values.
      */
     @JsonIgnore
     public List<String> labelUrl() {
@@ -311,8 +335,8 @@ public class Batch {
 
     /**
      * Print format of the [label](https://docs.goshippo.com/docs/shipments/shippinglabelsizes/). If empty,
-     * will use the default format set from
-     * [the Shippo dashboard.](https://apps.goshippo.com/settings/labels)
+     * will use the default format set from [the Shippo
+     * dashboard.](https://apps.goshippo.com/settings/labels)
      */
     public Batch withLabelFiletype(LabelFileTypeEnum labelFiletype) {
         Utils.checkNotNull(labelFiletype, "labelFiletype");
@@ -323,8 +347,8 @@ public class Batch {
 
     /**
      * Print format of the [label](https://docs.goshippo.com/docs/shipments/shippinglabelsizes/). If empty,
-     * will use the default format set from
-     * [the Shippo dashboard.](https://apps.goshippo.com/settings/labels)
+     * will use the default format set from [the Shippo
+     * dashboard.](https://apps.goshippo.com/settings/labels)
      */
     public Batch withLabelFiletype(Optional<? extends LabelFileTypeEnum> labelFiletype) {
         Utils.checkNotNull(labelFiletype, "labelFiletype");
@@ -360,7 +384,19 @@ public class Batch {
     }
 
     /**
-     * An array of URLs each pointing to a merged file of 100 labels each
+     * An array of URLs each pointing to a merged file of 100 labels each.
+     * Each file is a PDF file or a ZIP file. The `label_filetype` of the batch and the label formats in
+     * the batch set the file type.
+     * The file extension in the URL path (`.pdf` or `.zip`) gives the file type.
+     * 
+     * <p>Each URL expires. The `Expires` query parameter gives the expiration time as a Unix timestamp in
+     * seconds.
+     * Before you download a file, compare `Expires` with the current time.
+     * If `Expires` is in the past, read the `object_created` value of the batch.
+     * If `object_created` is more than one year ago, the file is no longer available. Do not call `GET
+     * /batches/{BatchId}`.
+     * If `object_created` is less than one year ago, call `GET /batches/{BatchId}` to get new `label_url`
+     * values.
      */
     public Batch withLabelUrl(List<String> labelUrl) {
         Utils.checkNotNull(labelUrl, "labelUrl");
@@ -554,8 +590,8 @@ public class Batch {
 
         /**
          * Print format of the [label](https://docs.goshippo.com/docs/shipments/shippinglabelsizes/). If empty,
-         * will use the default format set from
-         * [the Shippo dashboard.](https://apps.goshippo.com/settings/labels)
+         * will use the default format set from [the Shippo
+         * dashboard.](https://apps.goshippo.com/settings/labels)
          */
         public Builder labelFiletype(LabelFileTypeEnum labelFiletype) {
             Utils.checkNotNull(labelFiletype, "labelFiletype");
@@ -565,8 +601,8 @@ public class Batch {
 
         /**
          * Print format of the [label](https://docs.goshippo.com/docs/shipments/shippinglabelsizes/). If empty,
-         * will use the default format set from
-         * [the Shippo dashboard.](https://apps.goshippo.com/settings/labels)
+         * will use the default format set from [the Shippo
+         * dashboard.](https://apps.goshippo.com/settings/labels)
          */
         public Builder labelFiletype(Optional<? extends LabelFileTypeEnum> labelFiletype) {
             Utils.checkNotNull(labelFiletype, "labelFiletype");
@@ -604,7 +640,19 @@ public class Batch {
 
 
         /**
-         * An array of URLs each pointing to a merged file of 100 labels each
+         * An array of URLs each pointing to a merged file of 100 labels each.
+         * Each file is a PDF file or a ZIP file. The `label_filetype` of the batch and the label formats in
+         * the batch set the file type.
+         * The file extension in the URL path (`.pdf` or `.zip`) gives the file type.
+         * 
+         * <p>Each URL expires. The `Expires` query parameter gives the expiration time as a Unix timestamp in
+         * seconds.
+         * Before you download a file, compare `Expires` with the current time.
+         * If `Expires` is in the past, read the `object_created` value of the batch.
+         * If `object_created` is more than one year ago, the file is no longer available. Do not call `GET
+         * /batches/{BatchId}`.
+         * If `object_created` is less than one year ago, call `GET /batches/{BatchId}` to get new `label_url`
+         * values.
          */
         public Builder labelUrl(List<String> labelUrl) {
             Utils.checkNotNull(labelUrl, "labelUrl");

@@ -9,14 +9,17 @@ import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.models.components.CarrierAccountBase;
 import com.goshippo.shippo_sdk.operations.UpdateCarrierAccount;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
 import java.lang.String;
+import java.time.Duration;
 import java.util.Optional;
 
 public class UpdateCarrierAccountRequestBuilder {
 
     private String carrierAccountId;
     private Optional<? extends CarrierAccountBase> carrierAccountBase = Optional.empty();
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -41,6 +44,18 @@ public class UpdateCarrierAccountRequestBuilder {
         this.carrierAccountBase = carrierAccountBase;
         return this;
     }
+                
+    public UpdateCarrierAccountRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public UpdateCarrierAccountRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
 
     private UpdateCarrierAccountRequest buildRequest() {
@@ -52,9 +67,12 @@ public class UpdateCarrierAccountRequestBuilder {
     }
 
     public UpdateCarrierAccountResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<UpdateCarrierAccountRequest, UpdateCarrierAccountResponse> operation
-              = new UpdateCarrierAccount.Sync(sdkConfiguration, _headers);
+              = new UpdateCarrierAccount.Sync(sdkConfiguration, options, _headers);
         UpdateCarrierAccountRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

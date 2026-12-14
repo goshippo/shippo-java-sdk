@@ -10,9 +10,11 @@ import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.operations.ListShipmentRates;
 import com.goshippo.shippo_sdk.utils.Headers;
 import com.goshippo.shippo_sdk.utils.LazySingletonValue;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
 import java.lang.Long;
 import java.lang.String;
+import java.time.Duration;
 import java.util.Optional;
 
 public class ListShipmentRatesRequestBuilder {
@@ -26,6 +28,7 @@ public class ListShipmentRatesRequestBuilder {
                             "results",
                             "25",
                             new TypeReference<Optional<Long>>() {});
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -62,6 +65,18 @@ public class ListShipmentRatesRequestBuilder {
         this.results = results;
         return this;
     }
+                
+    public ListShipmentRatesRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public ListShipmentRatesRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
 
     private ListShipmentRatesRequest buildRequest() {
@@ -80,9 +95,12 @@ public class ListShipmentRatesRequestBuilder {
     }
 
     public ListShipmentRatesResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<ListShipmentRatesRequest, ListShipmentRatesResponse> operation
-              = new ListShipmentRates.Sync(sdkConfiguration, _headers);
+              = new ListShipmentRates.Sync(sdkConfiguration, options, _headers);
         ListShipmentRatesRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

@@ -9,11 +9,15 @@ import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.models.components.CustomsItemCreateRequest;
 import com.goshippo.shippo_sdk.operations.CreateCustomsItem;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
+import java.time.Duration;
+import java.util.Optional;
 
 public class CreateCustomsItemRequestBuilder {
 
     private CustomsItemCreateRequest request;
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -26,11 +30,26 @@ public class CreateCustomsItemRequestBuilder {
         this.request = request;
         return this;
     }
+                
+    public CreateCustomsItemRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public CreateCustomsItemRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
     public CreateCustomsItemResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<CustomsItemCreateRequest, CreateCustomsItemResponse> operation
-              = new CreateCustomsItem.Sync(sdkConfiguration, _headers);
+              = new CreateCustomsItem.Sync(sdkConfiguration, options, _headers);
 
         return operation.handleResponse(operation.doRequest(request));
     }

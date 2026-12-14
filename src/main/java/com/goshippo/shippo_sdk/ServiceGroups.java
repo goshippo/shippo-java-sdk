@@ -22,7 +22,9 @@ import com.goshippo.shippo_sdk.operations.DeleteServiceGroup;
 import com.goshippo.shippo_sdk.operations.ListServiceGroups;
 import com.goshippo.shippo_sdk.operations.UpdateServiceGroup;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import java.lang.String;
+import java.util.Optional;
 
 /**
  * A service group is a set of service levels grouped together.
@@ -57,12 +59,25 @@ public class ServiceGroups {
      * @throws RuntimeException subclass if the API call fails
      */
     public ListServiceGroupsResponse listDirect() {
+        return list(Optional.empty());
+    }
+
+    /**
+     * List all service groups
+     * 
+     * <p>Returns a list of service group objects.
+     * 
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ListServiceGroupsResponse list(Optional<Options> options) {
         ListServiceGroupsRequest request =
             ListServiceGroupsRequest
                 .builder()
                 .build();
         RequestOperation<ListServiceGroupsRequest, ListServiceGroupsResponse> operation
-              = new ListServiceGroups.Sync(sdkConfiguration, _headers);
+              = new ListServiceGroups.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -87,8 +102,22 @@ public class ServiceGroups {
      * @throws RuntimeException subclass if the API call fails
      */
     public CreateServiceGroupResponse create(ServiceGroupCreateRequest request) {
+        return create(request, Optional.empty());
+    }
+
+    /**
+     * Create a new service group
+     * 
+     * <p>Creates a new service group.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateServiceGroupResponse create(ServiceGroupCreateRequest request, Optional<Options> options) {
         RequestOperation<ServiceGroupCreateRequest, CreateServiceGroupResponse> operation
-              = new CreateServiceGroup.Sync(sdkConfiguration, _headers);
+              = new CreateServiceGroup.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -115,8 +144,23 @@ public class ServiceGroups {
      * @throws RuntimeException subclass if the API call fails
      */
     public UpdateServiceGroupResponse update(ServiceGroupUpdateRequest request) {
+        return update(request, Optional.empty());
+    }
+
+    /**
+     * Update an existing service group
+     * 
+     * <p>Updates an existing service group object. The object_id cannot be updated as it is the unique
+     * identifier for the object.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public UpdateServiceGroupResponse update(ServiceGroupUpdateRequest request, Optional<Options> options) {
         RequestOperation<ServiceGroupUpdateRequest, UpdateServiceGroupResponse> operation
-              = new UpdateServiceGroup.Sync(sdkConfiguration, _headers);
+              = new UpdateServiceGroup.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -141,13 +185,27 @@ public class ServiceGroups {
      * @throws RuntimeException subclass if the API call fails
      */
     public DeleteServiceGroupResponse delete(String serviceGroupId) {
+        return delete(serviceGroupId, Optional.empty());
+    }
+
+    /**
+     * Delete a service group
+     * 
+     * <p>Deletes an existing service group using an object ID.
+     * 
+     * @param serviceGroupId Object ID of the service group
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public DeleteServiceGroupResponse delete(String serviceGroupId, Optional<Options> options) {
         DeleteServiceGroupRequest request =
             DeleteServiceGroupRequest
                 .builder()
                 .serviceGroupId(serviceGroupId)
                 .build();
         RequestOperation<DeleteServiceGroupRequest, DeleteServiceGroupResponse> operation
-              = new DeleteServiceGroup.Sync(sdkConfiguration, _headers);
+              = new DeleteServiceGroup.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

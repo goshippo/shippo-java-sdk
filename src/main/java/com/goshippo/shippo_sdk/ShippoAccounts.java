@@ -22,6 +22,7 @@ import com.goshippo.shippo_sdk.operations.GetShippoAccount;
 import com.goshippo.shippo_sdk.operations.ListShippoAccounts;
 import com.goshippo.shippo_sdk.operations.UpdateShippoAccount;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import java.lang.Long;
 import java.lang.String;
 import java.util.Optional;
@@ -63,7 +64,7 @@ public class ShippoAccounts {
      * @throws RuntimeException subclass if the API call fails
      */
     public ListShippoAccountsResponse listDirect() {
-        return list(Optional.empty(), Optional.empty());
+        return list(Optional.empty(), Optional.empty(), Optional.empty());
     }
 
     /**
@@ -77,6 +78,23 @@ public class ShippoAccounts {
      * @throws RuntimeException subclass if the API call fails
      */
     public ListShippoAccountsResponse list(Optional<Long> page, Optional<Long> results) {
+        return list(page, results, Optional.empty());
+    }
+
+    /**
+     * List all Shippo Accounts
+     * 
+     * <p>Returns a list of Shippo Managed Accounts objects.
+     * 
+     * @param page The page number you want to select
+     * @param results The number of results to return per page (max 100)
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ListShippoAccountsResponse list(
+            Optional<Long> page, Optional<Long> results,
+            Optional<Options> options) {
         ListShippoAccountsRequest request =
             ListShippoAccountsRequest
                 .builder()
@@ -84,7 +102,7 @@ public class ShippoAccounts {
                 .results(results)
                 .build();
         RequestOperation<ListShippoAccountsRequest, ListShippoAccountsResponse> operation
-              = new ListShippoAccounts.Sync(sdkConfiguration, _headers);
+              = new ListShippoAccounts.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -116,6 +134,28 @@ public class ShippoAccounts {
     public CreateShippoAccountResponse create(
             String email, String firstName,
             String lastName, String companyName) {
+        return create(email, firstName, lastName,
+            companyName, Optional.empty());
+    }
+
+    /**
+     * Create a Shippo Account
+     * 
+     * <p>Creates a new [Shippo Managed
+     * Account](https://docs.goshippo.com/docs/platformaccounts/platform_using_accounts/).
+     * 
+     * @param email 
+     * @param firstName 
+     * @param lastName 
+     * @param companyName 
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateShippoAccountResponse create(
+            String email, String firstName,
+            String lastName, String companyName,
+            Optional<Options> options) {
         ShippoAccountUpdateRequest request =
             ShippoAccountUpdateRequest
                 .builder()
@@ -125,7 +165,7 @@ public class ShippoAccounts {
                 .companyName(companyName)
                 .build();
         RequestOperation<ShippoAccountUpdateRequest, CreateShippoAccountResponse> operation
-              = new CreateShippoAccount.Sync(sdkConfiguration, _headers);
+              = new CreateShippoAccount.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -150,13 +190,27 @@ public class ShippoAccounts {
      * @throws RuntimeException subclass if the API call fails
      */
     public GetShippoAccountResponse get(String shippoAccountId) {
+        return get(shippoAccountId, Optional.empty());
+    }
+
+    /**
+     * Retrieve a Shippo Account
+     * 
+     * <p>Returns a Shippo Managed Account using an object ID.
+     * 
+     * @param shippoAccountId Object ID of the ShippoAccount
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetShippoAccountResponse get(String shippoAccountId, Optional<Options> options) {
         GetShippoAccountRequest request =
             GetShippoAccountRequest
                 .builder()
                 .shippoAccountId(shippoAccountId)
                 .build();
         RequestOperation<GetShippoAccountRequest, GetShippoAccountResponse> operation
-              = new GetShippoAccount.Sync(sdkConfiguration, _headers);
+              = new GetShippoAccount.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -181,7 +235,7 @@ public class ShippoAccounts {
      * @throws RuntimeException subclass if the API call fails
      */
     public UpdateShippoAccountResponse update(String shippoAccountId) {
-        return update(shippoAccountId, Optional.empty());
+        return update(shippoAccountId, Optional.empty(), Optional.empty());
     }
 
     /**
@@ -195,6 +249,23 @@ public class ShippoAccounts {
      * @throws RuntimeException subclass if the API call fails
      */
     public UpdateShippoAccountResponse update(String shippoAccountId, Optional<? extends ShippoAccountUpdateRequest> shippoAccountUpdateRequest) {
+        return update(shippoAccountId, shippoAccountUpdateRequest, Optional.empty());
+    }
+
+    /**
+     * Update a Shippo Account
+     * 
+     * <p>Updates a Shippo Managed Account using an object ID.
+     * 
+     * @param shippoAccountId Object ID of the ShippoAccount
+     * @param shippoAccountUpdateRequest 
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public UpdateShippoAccountResponse update(
+            String shippoAccountId, Optional<? extends ShippoAccountUpdateRequest> shippoAccountUpdateRequest,
+            Optional<Options> options) {
         UpdateShippoAccountRequest request =
             UpdateShippoAccountRequest
                 .builder()
@@ -202,7 +273,7 @@ public class ShippoAccounts {
                 .shippoAccountUpdateRequest(shippoAccountUpdateRequest)
                 .build();
         RequestOperation<UpdateShippoAccountRequest, UpdateShippoAccountResponse> operation
-              = new UpdateShippoAccount.Sync(sdkConfiguration, _headers);
+              = new UpdateShippoAccount.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

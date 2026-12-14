@@ -13,7 +13,9 @@ import com.goshippo.shippo_sdk.models.components.LiveRateCreateRequestAddressTo;
 import com.goshippo.shippo_sdk.models.components.LiveRateCreateRequestParcel;
 import com.goshippo.shippo_sdk.operations.CreateLiveRate;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
+import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 
@@ -23,6 +25,7 @@ public class CreateLiveRateRequestBuilder {
     private LiveRateCreateRequestAddressTo addressTo;
     private List<LineItem> lineItems;
     private Optional<? extends LiveRateCreateRequestParcel> parcel = Optional.empty();
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -65,6 +68,18 @@ public class CreateLiveRateRequestBuilder {
         this.parcel = parcel;
         return this;
     }
+                
+    public CreateLiveRateRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public CreateLiveRateRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
 
     private LiveRateCreateRequest buildRequest() {
@@ -78,9 +93,12 @@ public class CreateLiveRateRequestBuilder {
     }
 
     public CreateLiveRateResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<LiveRateCreateRequest, CreateLiveRateResponse> operation
-              = new CreateLiveRate.Sync(sdkConfiguration, _headers);
+              = new CreateLiveRate.Sync(sdkConfiguration, options, _headers);
         LiveRateCreateRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

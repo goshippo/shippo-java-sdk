@@ -18,6 +18,7 @@ import com.goshippo.shippo_sdk.operations.CreateCustomsItem;
 import com.goshippo.shippo_sdk.operations.GetCustomsItem;
 import com.goshippo.shippo_sdk.operations.ListCustomsItems;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import java.lang.Long;
 import java.lang.String;
 import java.util.Optional;
@@ -54,7 +55,7 @@ public class CustomsItems {
      * @throws RuntimeException subclass if the API call fails
      */
     public ListCustomsItemsResponse listDirect() {
-        return list(Optional.empty(), Optional.empty());
+        return list(Optional.empty(), Optional.empty(), Optional.empty());
     }
 
     /**
@@ -68,6 +69,23 @@ public class CustomsItems {
      * @throws RuntimeException subclass if the API call fails
      */
     public ListCustomsItemsResponse list(Optional<Long> page, Optional<Long> results) {
+        return list(page, results, Optional.empty());
+    }
+
+    /**
+     * List all customs items
+     * 
+     * <p>Returns a list all customs items objects.
+     * 
+     * @param page The page number you want to select
+     * @param results The number of results to return per page (max 100)
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ListCustomsItemsResponse list(
+            Optional<Long> page, Optional<Long> results,
+            Optional<Options> options) {
         ListCustomsItemsRequest request =
             ListCustomsItemsRequest
                 .builder()
@@ -75,7 +93,7 @@ public class CustomsItems {
                 .results(results)
                 .build();
         RequestOperation<ListCustomsItemsRequest, ListCustomsItemsResponse> operation
-              = new ListCustomsItems.Sync(sdkConfiguration, _headers);
+              = new ListCustomsItems.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -100,8 +118,22 @@ public class CustomsItems {
      * @throws RuntimeException subclass if the API call fails
      */
     public CreateCustomsItemResponse create(CustomsItemCreateRequest request) {
+        return create(request, Optional.empty());
+    }
+
+    /**
+     * Create a new customs item
+     * 
+     * <p>Creates a new customs item object.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateCustomsItemResponse create(CustomsItemCreateRequest request, Optional<Options> options) {
         RequestOperation<CustomsItemCreateRequest, CreateCustomsItemResponse> operation
-              = new CreateCustomsItem.Sync(sdkConfiguration, _headers);
+              = new CreateCustomsItem.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -126,7 +158,7 @@ public class CustomsItems {
      * @throws RuntimeException subclass if the API call fails
      */
     public GetCustomsItemResponse get(String customsItemId) {
-        return get(customsItemId, Optional.empty());
+        return get(customsItemId, Optional.empty(), Optional.empty());
     }
 
     /**
@@ -140,6 +172,23 @@ public class CustomsItems {
      * @throws RuntimeException subclass if the API call fails
      */
     public GetCustomsItemResponse get(String customsItemId, Optional<Long> page) {
+        return get(customsItemId, page, Optional.empty());
+    }
+
+    /**
+     * Retrieve a customs item
+     * 
+     * <p>Returns an existing customs item using an object ID
+     * 
+     * @param customsItemId Object ID of the customs item
+     * @param page The page number you want to select
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetCustomsItemResponse get(
+            String customsItemId, Optional<Long> page,
+            Optional<Options> options) {
         GetCustomsItemRequest request =
             GetCustomsItemRequest
                 .builder()
@@ -147,7 +196,7 @@ public class CustomsItems {
                 .page(page)
                 .build();
         RequestOperation<GetCustomsItemRequest, GetCustomsItemResponse> operation
-              = new GetCustomsItem.Sync(sdkConfiguration, _headers);
+              = new GetCustomsItem.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

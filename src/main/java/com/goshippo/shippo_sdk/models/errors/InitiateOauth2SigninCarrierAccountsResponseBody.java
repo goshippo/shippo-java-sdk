@@ -10,7 +10,9 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.goshippo.shippo_sdk.utils.Utils;
 import jakarta.annotation.Nullable;
+import java.io.IOException;
 import java.io.InputStream;
+import java.io.UncheckedIOException;
 import java.lang.Deprecated;
 import java.lang.Override;
 import java.lang.String;
@@ -48,6 +50,9 @@ public class InitiateOauth2SigninCarrierAccountsResponseBody extends ShippoExcep
         try {
             bytes = Utils.extractByteArrayFromBody(response);
         } catch (Exception e) {
+            if (Utils.isRequestTimeout(e)) {
+                throw new UncheckedIOException((IOException) e);
+            }
             return new InitiateOauth2SigninCarrierAccountsResponseBody(response.statusCode(), null, response, null, e);
         }
         try {

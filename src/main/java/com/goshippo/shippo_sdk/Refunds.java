@@ -18,6 +18,7 @@ import com.goshippo.shippo_sdk.operations.CreateRefund;
 import com.goshippo.shippo_sdk.operations.GetRefund;
 import com.goshippo.shippo_sdk.operations.ListRefunds;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import java.lang.Boolean;
 import java.lang.String;
 import java.util.Optional;
@@ -54,7 +55,7 @@ public class Refunds {
      * @throws RuntimeException subclass if the API call fails
      */
     public CreateRefundResponse create(String transaction) {
-        return create(Optional.empty(), transaction);
+        return create(Optional.empty(), transaction, Optional.empty());
     }
 
     /**
@@ -68,6 +69,23 @@ public class Refunds {
      * @throws RuntimeException subclass if the API call fails
      */
     public CreateRefundResponse create(Optional<Boolean> async, String transaction) {
+        return create(async, transaction, Optional.empty());
+    }
+
+    /**
+     * Create a refund
+     * 
+     * <p>Creates a new refund object.
+     * 
+     * @param async 
+     * @param transaction 
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateRefundResponse create(
+            Optional<Boolean> async, String transaction,
+            Optional<Options> options) {
         RefundRequestBody request =
             RefundRequestBody
                 .builder()
@@ -75,7 +93,7 @@ public class Refunds {
                 .transaction(transaction)
                 .build();
         RequestOperation<RefundRequestBody, CreateRefundResponse> operation
-              = new CreateRefund.Sync(sdkConfiguration, _headers);
+              = new CreateRefund.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -99,12 +117,25 @@ public class Refunds {
      * @throws RuntimeException subclass if the API call fails
      */
     public ListRefundsResponse listDirect() {
+        return list(Optional.empty());
+    }
+
+    /**
+     * List all refunds
+     * 
+     * <p>Returns a list all refund objects.
+     * 
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ListRefundsResponse list(Optional<Options> options) {
         ListRefundsRequest request =
             ListRefundsRequest
                 .builder()
                 .build();
         RequestOperation<ListRefundsRequest, ListRefundsResponse> operation
-              = new ListRefunds.Sync(sdkConfiguration, _headers);
+              = new ListRefunds.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -129,13 +160,27 @@ public class Refunds {
      * @throws RuntimeException subclass if the API call fails
      */
     public GetRefundResponse get(String refundId) {
+        return get(refundId, Optional.empty());
+    }
+
+    /**
+     * Retrieve a refund
+     * 
+     * <p>Returns an existing rate using a rate object ID.
+     * 
+     * @param refundId Object ID of the refund to update
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetRefundResponse get(String refundId, Optional<Options> options) {
         GetRefundRequest request =
             GetRefundRequest
                 .builder()
                 .refundId(refundId)
                 .build();
         RequestOperation<GetRefundRequest, GetRefundResponse> operation
-              = new GetRefund.Sync(sdkConfiguration, _headers);
+              = new GetRefund.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

@@ -26,7 +26,9 @@ import com.goshippo.shippo_sdk.operations.GetWebhook;
 import com.goshippo.shippo_sdk.operations.ListWebhooks;
 import com.goshippo.shippo_sdk.operations.UpdateWebhook;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import java.lang.String;
+import java.util.Optional;
 
 /**
  * Webhooks are a way for Shippo to notify your application when a specific event occurs. For example,
@@ -62,8 +64,22 @@ public class Webhooks {
      * @throws RuntimeException subclass if the API call fails
      */
     public CreateWebhookResponse createWebhook(WebhookUpdateRequest request) {
+        return createWebhook(request, Optional.empty());
+    }
+
+    /**
+     * Create a new webhook
+     * 
+     * <p>Creates a new webhook to send notifications to a URL when a specific event occurs.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateWebhookResponse createWebhook(WebhookUpdateRequest request, Optional<Options> options) {
         RequestOperation<WebhookUpdateRequest, CreateWebhookResponse> operation
-              = new CreateWebhook.Sync(sdkConfiguration, _headers);
+              = new CreateWebhook.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -87,8 +103,21 @@ public class Webhooks {
      * @throws RuntimeException subclass if the API call fails
      */
     public ListWebhooksResponse listWebhooksDirect() {
+        return listWebhooks(Optional.empty());
+    }
+
+    /**
+     * List all webhooks
+     * 
+     * <p>Returns a list of all webhooks you have created.
+     * 
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ListWebhooksResponse listWebhooks(Optional<Options> options) {
         RequestlessOperation<ListWebhooksResponse> operation
-            = new ListWebhooks.Sync(sdkConfiguration, _headers);
+            = new ListWebhooks.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest());
     }
 
@@ -113,13 +142,27 @@ public class Webhooks {
      * @throws RuntimeException subclass if the API call fails
      */
     public GetWebhookResponse getWebhook(String webhookId) {
+        return getWebhook(webhookId, Optional.empty());
+    }
+
+    /**
+     * Retrieve a specific webhook
+     * 
+     * <p>Returns the details of a specific webhook using the webhook object ID.
+     * 
+     * @param webhookId Object ID of the webhook to retrieve
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetWebhookResponse getWebhook(String webhookId, Optional<Options> options) {
         GetWebhookRequest request =
             GetWebhookRequest
                 .builder()
                 .webhookId(webhookId)
                 .build();
         RequestOperation<GetWebhookRequest, GetWebhookResponse> operation
-              = new GetWebhook.Sync(sdkConfiguration, _headers);
+              = new GetWebhook.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -145,6 +188,23 @@ public class Webhooks {
      * @throws RuntimeException subclass if the API call fails
      */
     public UpdateWebhookResponse updateWebhook(String webhookId, WebhookUpdateRequest webhookUpdateRequest) {
+        return updateWebhook(webhookId, webhookUpdateRequest, Optional.empty());
+    }
+
+    /**
+     * Update an existing webhook
+     * 
+     * <p>Updates an existing webhook using the webhook object ID.
+     * 
+     * @param webhookId Object ID of the webhook to retrieve
+     * @param webhookUpdateRequest 
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public UpdateWebhookResponse updateWebhook(
+            String webhookId, WebhookUpdateRequest webhookUpdateRequest,
+            Optional<Options> options) {
         UpdateWebhookRequest request =
             UpdateWebhookRequest
                 .builder()
@@ -152,7 +212,7 @@ public class Webhooks {
                 .webhookUpdateRequest(webhookUpdateRequest)
                 .build();
         RequestOperation<UpdateWebhookRequest, UpdateWebhookResponse> operation
-              = new UpdateWebhook.Sync(sdkConfiguration, _headers);
+              = new UpdateWebhook.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -177,13 +237,27 @@ public class Webhooks {
      * @throws RuntimeException subclass if the API call fails
      */
     public DeleteWebhookResponse deleteWebhook(String webhookId) {
+        return deleteWebhook(webhookId, Optional.empty());
+    }
+
+    /**
+     * Delete a specific webhook
+     * 
+     * <p>Deletes a specific webhook using the webhook object ID.
+     * 
+     * @param webhookId Object ID of the webhook to delete
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public DeleteWebhookResponse deleteWebhook(String webhookId, Optional<Options> options) {
         DeleteWebhookRequest request =
             DeleteWebhookRequest
                 .builder()
                 .webhookId(webhookId)
                 .build();
         RequestOperation<DeleteWebhookRequest, DeleteWebhookResponse> operation
-              = new DeleteWebhook.Sync(sdkConfiguration, _headers);
+              = new DeleteWebhook.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

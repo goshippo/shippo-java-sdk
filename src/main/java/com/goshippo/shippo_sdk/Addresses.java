@@ -22,6 +22,7 @@ import com.goshippo.shippo_sdk.operations.GetAddress;
 import com.goshippo.shippo_sdk.operations.ListAddresses;
 import com.goshippo.shippo_sdk.operations.ValidateAddress;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import java.lang.Long;
 import java.lang.String;
 import java.util.Optional;
@@ -59,7 +60,7 @@ public class Addresses {
      * @throws RuntimeException subclass if the API call fails
      */
     public ListAddressesResponse listDirect() {
-        return list(Optional.empty(), Optional.empty());
+        return list(Optional.empty(), Optional.empty(), Optional.empty());
     }
 
     /**
@@ -73,6 +74,23 @@ public class Addresses {
      * @throws RuntimeException subclass if the API call fails
      */
     public ListAddressesResponse list(Optional<Long> page, Optional<Long> results) {
+        return list(page, results, Optional.empty());
+    }
+
+    /**
+     * List all addresses
+     * 
+     * <p>Returns a list of all address objects that have been created in this account.
+     * 
+     * @param page The page number you want to select
+     * @param results The number of results to return per page (max 100, default 5)
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ListAddressesResponse list(
+            Optional<Long> page, Optional<Long> results,
+            Optional<Options> options) {
         ListAddressesRequest request =
             ListAddressesRequest
                 .builder()
@@ -80,7 +98,7 @@ public class Addresses {
                 .results(results)
                 .build();
         RequestOperation<ListAddressesRequest, ListAddressesResponse> operation
-              = new ListAddresses.Sync(sdkConfiguration, _headers);
+              = new ListAddresses.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -107,8 +125,23 @@ public class Addresses {
      * @throws RuntimeException subclass if the API call fails
      */
     public CreateAddressResponse create(AddressCreateRequest request) {
+        return create(request, Optional.empty());
+    }
+
+    /**
+     * Create a new address
+     * 
+     * <p>Creates a new address object. You can use address objects to create new shipments, calculate rates,
+     * and to create orders.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateAddressResponse create(AddressCreateRequest request, Optional<Options> options) {
         RequestOperation<AddressCreateRequest, CreateAddressResponse> operation
-              = new CreateAddress.Sync(sdkConfiguration, _headers);
+              = new CreateAddress.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -133,13 +166,27 @@ public class Addresses {
      * @throws RuntimeException subclass if the API call fails
      */
     public GetAddressResponse get(String addressId) {
+        return get(addressId, Optional.empty());
+    }
+
+    /**
+     * Retrieve an address
+     * 
+     * <p>Returns an existing address using an object ID.
+     * 
+     * @param addressId Object ID of the address
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetAddressResponse get(String addressId, Optional<Options> options) {
         GetAddressRequest request =
             GetAddressRequest
                 .builder()
                 .addressId(addressId)
                 .build();
         RequestOperation<GetAddressRequest, GetAddressResponse> operation
-              = new GetAddress.Sync(sdkConfiguration, _headers);
+              = new GetAddress.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -164,13 +211,27 @@ public class Addresses {
      * @throws RuntimeException subclass if the API call fails
      */
     public ValidateAddressResponse validate(String addressId) {
+        return validate(addressId, Optional.empty());
+    }
+
+    /**
+     * Validate an address
+     * 
+     * <p>Validates an existing address using an object ID
+     * 
+     * @param addressId Object ID of the address
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ValidateAddressResponse validate(String addressId, Optional<Options> options) {
         ValidateAddressRequest request =
             ValidateAddressRequest
                 .builder()
                 .addressId(addressId)
                 .build();
         RequestOperation<ValidateAddressRequest, ValidateAddressResponse> operation
-              = new ValidateAddress.Sync(sdkConfiguration, _headers);
+              = new ValidateAddress.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
