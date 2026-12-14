@@ -97,8 +97,7 @@ public class AddressCompleteCreateRequest {
      * <p>Name of a city. When creating a Quote Address, sending a city is optional but will yield more
      * accurate Rates.
      * Please bear in mind that city names may be ambiguous (there are 34 Springfields in the US). Pass in
-     * a state
-     * or a ZIP code (see below), if known, it will yield more accurate results.
+     * a state or a ZIP code (see below), if known, to get more accurate results.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -112,10 +111,10 @@ public class AddressCompleteCreateRequest {
      * **required for purchase for some countries**
      * 
      * <p>State/Province values are required for shipments from/to the US, AU, and CA. UPS requires province
-     * for some
-     * countries (i.e Ireland). To receive more accurate quotes, passing this field is recommended. Most
-     * carriers
-     * only accept two or three character state abbreviations.
+     * for some countries (i.e. Ireland).
+     * 
+     * <p>To receive more accurate quotes, passing this field is recommended. Most carriers only accept two or
+     * three character state abbreviations.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -128,9 +127,8 @@ public class AddressCompleteCreateRequest {
     /**
      * **required for purchase**
      * 
-     * <p>Postal code of an Address. When creating a Quote Addresses, sending a ZIP is optional but will yield
-     * more
-     * accurate Rates.
+     * <p>Postal code of an Address. When creating a Quote Address, sending a ZIP is optional but will yield
+     * more accurate Rates.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -155,9 +153,8 @@ public class AddressCompleteCreateRequest {
 
     /**
      * Addresses containing a phone number allow carriers to call the recipient when delivering the Parcel.
-     * This
-     * increases the probability of delivery and helps to avoid accessorial charges after a Parcel has been
-     * shipped.
+     * This increases the probability of delivery and helps to avoid accessorial charges after a Parcel has
+     * been shipped.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -188,8 +185,8 @@ public class AddressCompleteCreateRequest {
     private Optional<Boolean> isResidential;
 
     /**
-     * A string of up to 100 characters that can be filled with any additional information you want
-     * to attach to the object.
+     * A string of up to 100 characters that can be filled with any additional information you want to
+     * attach to the object.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("metadata")
@@ -348,8 +345,7 @@ public class AddressCompleteCreateRequest {
      * <p>Name of a city. When creating a Quote Address, sending a city is optional but will yield more
      * accurate Rates.
      * Please bear in mind that city names may be ambiguous (there are 34 Springfields in the US). Pass in
-     * a state
-     * or a ZIP code (see below), if known, it will yield more accurate results.
+     * a state or a ZIP code (see below), if known, to get more accurate results.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -365,10 +361,10 @@ public class AddressCompleteCreateRequest {
      * **required for purchase for some countries**
      * 
      * <p>State/Province values are required for shipments from/to the US, AU, and CA. UPS requires province
-     * for some
-     * countries (i.e Ireland). To receive more accurate quotes, passing this field is recommended. Most
-     * carriers
-     * only accept two or three character state abbreviations.
+     * for some countries (i.e. Ireland).
+     * 
+     * <p>To receive more accurate quotes, passing this field is recommended. Most carriers only accept two or
+     * three character state abbreviations.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -383,9 +379,8 @@ public class AddressCompleteCreateRequest {
     /**
      * **required for purchase**
      * 
-     * <p>Postal code of an Address. When creating a Quote Addresses, sending a ZIP is optional but will yield
-     * more
-     * accurate Rates.
+     * <p>Postal code of an Address. When creating a Quote Address, sending a ZIP is optional but will yield
+     * more accurate Rates.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -414,9 +409,8 @@ public class AddressCompleteCreateRequest {
 
     /**
      * Addresses containing a phone number allow carriers to call the recipient when delivering the Parcel.
-     * This
-     * increases the probability of delivery and helps to avoid accessorial charges after a Parcel has been
-     * shipped.
+     * This increases the probability of delivery and helps to avoid accessorial charges after a Parcel has
+     * been shipped.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -449,8 +443,8 @@ public class AddressCompleteCreateRequest {
     }
 
     /**
-     * A string of up to 100 characters that can be filled with any additional information you want
-     * to attach to the object.
+     * A string of up to 100 characters that can be filled with any additional information you want to
+     * attach to the object.
      */
     @JsonIgnore
     public Optional<String> metadata() {
@@ -615,8 +609,7 @@ public class AddressCompleteCreateRequest {
      * <p>Name of a city. When creating a Quote Address, sending a city is optional but will yield more
      * accurate Rates.
      * Please bear in mind that city names may be ambiguous (there are 34 Springfields in the US). Pass in
-     * a state
-     * or a ZIP code (see below), if known, it will yield more accurate results.
+     * a state or a ZIP code (see below), if known, to get more accurate results.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -633,10 +626,10 @@ public class AddressCompleteCreateRequest {
      * **required for purchase for some countries**
      * 
      * <p>State/Province values are required for shipments from/to the US, AU, and CA. UPS requires province
-     * for some
-     * countries (i.e Ireland). To receive more accurate quotes, passing this field is recommended. Most
-     * carriers
-     * only accept two or three character state abbreviations.
+     * for some countries (i.e. Ireland).
+     * 
+     * <p>To receive more accurate quotes, passing this field is recommended. Most carriers only accept two or
+     * three character state abbreviations.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -652,9 +645,8 @@ public class AddressCompleteCreateRequest {
     /**
      * **required for purchase**
      * 
-     * <p>Postal code of an Address. When creating a Quote Addresses, sending a ZIP is optional but will yield
-     * more
-     * accurate Rates.
+     * <p>Postal code of an Address. When creating a Quote Address, sending a ZIP is optional but will yield
+     * more accurate Rates.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -685,9 +677,8 @@ public class AddressCompleteCreateRequest {
 
     /**
      * Addresses containing a phone number allow carriers to call the recipient when delivering the Parcel.
-     * This
-     * increases the probability of delivery and helps to avoid accessorial charges after a Parcel has been
-     * shipped.
+     * This increases the probability of delivery and helps to avoid accessorial charges after a Parcel has
+     * been shipped.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -704,9 +695,8 @@ public class AddressCompleteCreateRequest {
 
     /**
      * Addresses containing a phone number allow carriers to call the recipient when delivering the Parcel.
-     * This
-     * increases the probability of delivery and helps to avoid accessorial charges after a Parcel has been
-     * shipped.
+     * This increases the probability of delivery and helps to avoid accessorial charges after a Parcel has
+     * been shipped.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -765,8 +755,8 @@ public class AddressCompleteCreateRequest {
     }
 
     /**
-     * A string of up to 100 characters that can be filled with any additional information you want
-     * to attach to the object.
+     * A string of up to 100 characters that can be filled with any additional information you want to
+     * attach to the object.
      */
     public AddressCompleteCreateRequest withMetadata(String metadata) {
         Utils.checkNotNull(metadata, "metadata");
@@ -776,8 +766,8 @@ public class AddressCompleteCreateRequest {
 
 
     /**
-     * A string of up to 100 characters that can be filled with any additional information you want
-     * to attach to the object.
+     * A string of up to 100 characters that can be filled with any additional information you want to
+     * attach to the object.
      */
     public AddressCompleteCreateRequest withMetadata(Optional<String> metadata) {
         Utils.checkNotNull(metadata, "metadata");
@@ -1043,8 +1033,7 @@ public class AddressCompleteCreateRequest {
          * <p>Name of a city. When creating a Quote Address, sending a city is optional but will yield more
          * accurate Rates.
          * Please bear in mind that city names may be ambiguous (there are 34 Springfields in the US). Pass in
-         * a state
-         * or a ZIP code (see below), if known, it will yield more accurate results.
+         * a state or a ZIP code (see below), if known, to get more accurate results.
          * 
          * <p>**Carrier-Specific Constraints:**
          * | Carrier | Constraints |
@@ -1062,10 +1051,10 @@ public class AddressCompleteCreateRequest {
          * **required for purchase for some countries**
          * 
          * <p>State/Province values are required for shipments from/to the US, AU, and CA. UPS requires province
-         * for some
-         * countries (i.e Ireland). To receive more accurate quotes, passing this field is recommended. Most
-         * carriers
-         * only accept two or three character state abbreviations.
+         * for some countries (i.e. Ireland).
+         * 
+         * <p>To receive more accurate quotes, passing this field is recommended. Most carriers only accept two or
+         * three character state abbreviations.
          * 
          * <p>**Carrier-Specific Constraints:**
          * | Carrier | Constraints |
@@ -1082,9 +1071,8 @@ public class AddressCompleteCreateRequest {
         /**
          * **required for purchase**
          * 
-         * <p>Postal code of an Address. When creating a Quote Addresses, sending a ZIP is optional but will yield
-         * more
-         * accurate Rates.
+         * <p>Postal code of an Address. When creating a Quote Address, sending a ZIP is optional but will yield
+         * more accurate Rates.
          * 
          * <p>**Carrier-Specific Constraints:**
          * | Carrier | Constraints |
@@ -1117,9 +1105,8 @@ public class AddressCompleteCreateRequest {
 
         /**
          * Addresses containing a phone number allow carriers to call the recipient when delivering the Parcel.
-         * This
-         * increases the probability of delivery and helps to avoid accessorial charges after a Parcel has been
-         * shipped.
+         * This increases the probability of delivery and helps to avoid accessorial charges after a Parcel has
+         * been shipped.
          * 
          * <p>**Carrier-Specific Constraints:**
          * | Carrier | Constraints |
@@ -1135,9 +1122,8 @@ public class AddressCompleteCreateRequest {
 
         /**
          * Addresses containing a phone number allow carriers to call the recipient when delivering the Parcel.
-         * This
-         * increases the probability of delivery and helps to avoid accessorial charges after a Parcel has been
-         * shipped.
+         * This increases the probability of delivery and helps to avoid accessorial charges after a Parcel has
+         * been shipped.
          * 
          * <p>**Carrier-Specific Constraints:**
          * | Carrier | Constraints |
@@ -1197,8 +1183,8 @@ public class AddressCompleteCreateRequest {
 
 
         /**
-         * A string of up to 100 characters that can be filled with any additional information you want
-         * to attach to the object.
+         * A string of up to 100 characters that can be filled with any additional information you want to
+         * attach to the object.
          */
         public Builder metadata(String metadata) {
             Utils.checkNotNull(metadata, "metadata");
@@ -1207,8 +1193,8 @@ public class AddressCompleteCreateRequest {
         }
 
         /**
-         * A string of up to 100 characters that can be filled with any additional information you want
-         * to attach to the object.
+         * A string of up to 100 characters that can be filled with any additional information you want to
+         * attach to the object.
          */
         public Builder metadata(Optional<String> metadata) {
             Utils.checkNotNull(metadata, "metadata");

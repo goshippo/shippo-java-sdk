@@ -27,20 +27,18 @@ import com.goshippo.shippo_sdk.operations.GetUserParcelTemplate;
 import com.goshippo.shippo_sdk.operations.ListUserParcelTemplates;
 import com.goshippo.shippo_sdk.operations.UpdateUserParcelTemplate;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import java.lang.String;
 import java.util.Optional;
 
 /**
  * A user parcel template represents a package used for shipping that has preset dimensions and
- * attributes defined
- * by you. They are useful for capturing attributes of parcel-types you frequently use for shipping,
- * allowing
- * them to be defined once and then used for many shipments. These parcel templates can also be used
- * for live rates.
+ * attributes defined by you. They are useful for capturing attributes of parcel-types you frequently
+ * use for shipping, allowing them to be defined once and then used for many shipments. These parcel
+ * templates can also be used for live rates.
  * 
  * <p>User parcel templates can also be created using a carrier parcel template, where the dimensions will
- * be copied from
- * the carrier presets, but the weight can be configured by you.
+ * be copied from the carrier presets, but the weight can be configured by you.
  */
 public class UserParcelTemplates {
     private static final Headers _headers = Headers.EMPTY;
@@ -70,12 +68,25 @@ public class UserParcelTemplates {
      * @throws RuntimeException subclass if the API call fails
      */
     public ListUserParcelTemplatesResponse listDirect() {
+        return list(Optional.empty());
+    }
+
+    /**
+     * List all user parcel templates
+     * 
+     * <p>Returns a list all of all user parcel template objects.
+     * 
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ListUserParcelTemplatesResponse list(Optional<Options> options) {
         ListUserParcelTemplatesRequest request =
             ListUserParcelTemplatesRequest
                 .builder()
                 .build();
         RequestOperation<ListUserParcelTemplatesRequest, ListUserParcelTemplatesResponse> operation
-              = new ListUserParcelTemplates.Sync(sdkConfiguration, _headers);
+              = new ListUserParcelTemplates.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -84,13 +95,11 @@ public class UserParcelTemplates {
      * 
      * <p>Creates a new user parcel template.
      * 
-     * <p>You can choose to create a
-     * parcel template using a preset carrier template as a starting point, or
-     * you can create an entirely custom one. To use a preset carrier template,
-     * pass in a unique template token from [this list](/shippoapi/public-api/parcel-templates)
-     * plus the weight fields (**weight** and **weight_unit**). Otherwise, omit
-     * the template field and pass the other fields, for the weight, length, height,
-     * and depth, as well as their units."
+     * <p>You can choose to create a parcel template using a preset carrier template as a starting point, or
+     * you can create an entirely custom one. To use a preset carrier template, pass in a unique template
+     * token from [this list](/shippoapi/public-api/parcel-templates) plus the weight fields (**weight**
+     * and **weight_unit**). Otherwise, omit the template field and pass the other fields, for the weight,
+     * length, height, and depth, as well as their units.
      * 
      * @return The call builder
      */
@@ -103,21 +112,39 @@ public class UserParcelTemplates {
      * 
      * <p>Creates a new user parcel template.
      * 
-     * <p>You can choose to create a
-     * parcel template using a preset carrier template as a starting point, or
-     * you can create an entirely custom one. To use a preset carrier template,
-     * pass in a unique template token from [this list](/shippoapi/public-api/parcel-templates)
-     * plus the weight fields (**weight** and **weight_unit**). Otherwise, omit
-     * the template field and pass the other fields, for the weight, length, height,
-     * and depth, as well as their units."
+     * <p>You can choose to create a parcel template using a preset carrier template as a starting point, or
+     * you can create an entirely custom one. To use a preset carrier template, pass in a unique template
+     * token from [this list](/shippoapi/public-api/parcel-templates) plus the weight fields (**weight**
+     * and **weight_unit**). Otherwise, omit the template field and pass the other fields, for the weight,
+     * length, height, and depth, as well as their units.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
     public CreateUserParcelTemplateResponse create(UserParcelTemplateCreateRequest request) {
+        return create(request, Optional.empty());
+    }
+
+    /**
+     * Create a new user parcel template
+     * 
+     * <p>Creates a new user parcel template.
+     * 
+     * <p>You can choose to create a parcel template using a preset carrier template as a starting point, or
+     * you can create an entirely custom one. To use a preset carrier template, pass in a unique template
+     * token from [this list](/shippoapi/public-api/parcel-templates) plus the weight fields (**weight**
+     * and **weight_unit**). Otherwise, omit the template field and pass the other fields, for the weight,
+     * length, height, and depth, as well as their units.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateUserParcelTemplateResponse create(UserParcelTemplateCreateRequest request, Optional<Options> options) {
         RequestOperation<UserParcelTemplateCreateRequest, CreateUserParcelTemplateResponse> operation
-              = new CreateUserParcelTemplate.Sync(sdkConfiguration, _headers);
+              = new CreateUserParcelTemplate.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -142,21 +169,35 @@ public class UserParcelTemplates {
      * @throws RuntimeException subclass if the API call fails
      */
     public DeleteUserParcelTemplateResponse delete(String userParcelTemplateObjectId) {
+        return delete(userParcelTemplateObjectId, Optional.empty());
+    }
+
+    /**
+     * Delete a user parcel template
+     * 
+     * <p>Deletes a user parcel template using an object ID.
+     * 
+     * @param userParcelTemplateObjectId Object ID of the user parcel template
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public DeleteUserParcelTemplateResponse delete(String userParcelTemplateObjectId, Optional<Options> options) {
         DeleteUserParcelTemplateRequest request =
             DeleteUserParcelTemplateRequest
                 .builder()
                 .userParcelTemplateObjectId(userParcelTemplateObjectId)
                 .build();
         RequestOperation<DeleteUserParcelTemplateRequest, DeleteUserParcelTemplateResponse> operation
-              = new DeleteUserParcelTemplate.Sync(sdkConfiguration, _headers);
+              = new DeleteUserParcelTemplate.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
     /**
      * Retrieves a user parcel template
      * 
-     * <p>Returns the parcel template information for a specific user parcel
-     * template, identified by the object ID.
+     * <p>Returns the parcel template information for a specific user parcel template, identified by the
+     * object ID.
      * 
      * @return The call builder
      */
@@ -167,21 +208,36 @@ public class UserParcelTemplates {
     /**
      * Retrieves a user parcel template
      * 
-     * <p>Returns the parcel template information for a specific user parcel
-     * template, identified by the object ID.
+     * <p>Returns the parcel template information for a specific user parcel template, identified by the
+     * object ID.
      * 
      * @param userParcelTemplateObjectId Object ID of the user parcel template
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
     public GetUserParcelTemplateResponse get(String userParcelTemplateObjectId) {
+        return get(userParcelTemplateObjectId, Optional.empty());
+    }
+
+    /**
+     * Retrieves a user parcel template
+     * 
+     * <p>Returns the parcel template information for a specific user parcel template, identified by the
+     * object ID.
+     * 
+     * @param userParcelTemplateObjectId Object ID of the user parcel template
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetUserParcelTemplateResponse get(String userParcelTemplateObjectId, Optional<Options> options) {
         GetUserParcelTemplateRequest request =
             GetUserParcelTemplateRequest
                 .builder()
                 .userParcelTemplateObjectId(userParcelTemplateObjectId)
                 .build();
         RequestOperation<GetUserParcelTemplateRequest, GetUserParcelTemplateResponse> operation
-              = new GetUserParcelTemplate.Sync(sdkConfiguration, _headers);
+              = new GetUserParcelTemplate.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -206,7 +262,7 @@ public class UserParcelTemplates {
      * @throws RuntimeException subclass if the API call fails
      */
     public UpdateUserParcelTemplateResponse update(String userParcelTemplateObjectId) {
-        return update(userParcelTemplateObjectId, Optional.empty());
+        return update(userParcelTemplateObjectId, Optional.empty(), Optional.empty());
     }
 
     /**
@@ -220,6 +276,23 @@ public class UserParcelTemplates {
      * @throws RuntimeException subclass if the API call fails
      */
     public UpdateUserParcelTemplateResponse update(String userParcelTemplateObjectId, Optional<? extends UserParcelTemplateUpdateRequest> userParcelTemplateUpdateRequest) {
+        return update(userParcelTemplateObjectId, userParcelTemplateUpdateRequest, Optional.empty());
+    }
+
+    /**
+     * Update an existing user parcel template
+     * 
+     * <p>Updates an existing user parcel template.
+     * 
+     * @param userParcelTemplateObjectId Object ID of the user parcel template
+     * @param userParcelTemplateUpdateRequest 
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public UpdateUserParcelTemplateResponse update(
+            String userParcelTemplateObjectId, Optional<? extends UserParcelTemplateUpdateRequest> userParcelTemplateUpdateRequest,
+            Optional<Options> options) {
         UpdateUserParcelTemplateRequest request =
             UpdateUserParcelTemplateRequest
                 .builder()
@@ -227,7 +300,7 @@ public class UserParcelTemplates {
                 .userParcelTemplateUpdateRequest(userParcelTemplateUpdateRequest)
                 .build();
         RequestOperation<UpdateUserParcelTemplateRequest, UpdateUserParcelTemplateResponse> operation
-              = new UpdateUserParcelTemplate.Sync(sdkConfiguration, _headers);
+              = new UpdateUserParcelTemplate.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

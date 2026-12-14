@@ -9,13 +9,17 @@ import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.models.components.WebhookUpdateRequest;
 import com.goshippo.shippo_sdk.operations.UpdateWebhook;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
 import java.lang.String;
+import java.time.Duration;
+import java.util.Optional;
 
 public class UpdateWebhookRequestBuilder {
 
     private String webhookId;
     private WebhookUpdateRequest webhookUpdateRequest;
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -34,6 +38,18 @@ public class UpdateWebhookRequestBuilder {
         this.webhookUpdateRequest = webhookUpdateRequest;
         return this;
     }
+                
+    public UpdateWebhookRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public UpdateWebhookRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
 
     private UpdateWebhookRequest buildRequest() {
@@ -45,9 +61,12 @@ public class UpdateWebhookRequestBuilder {
     }
 
     public UpdateWebhookResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<UpdateWebhookRequest, UpdateWebhookResponse> operation
-              = new UpdateWebhook.Sync(sdkConfiguration, _headers);
+              = new UpdateWebhook.Sync(sdkConfiguration, options, _headers);
         UpdateWebhookRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

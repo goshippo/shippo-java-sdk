@@ -8,12 +8,16 @@ import static com.goshippo.shippo_sdk.operations.Operations.RequestOperation;
 import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.operations.GetShipment;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
 import java.lang.String;
+import java.time.Duration;
+import java.util.Optional;
 
 public class GetShipmentRequestBuilder {
 
     private String shipmentId;
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -26,6 +30,18 @@ public class GetShipmentRequestBuilder {
         this.shipmentId = shipmentId;
         return this;
     }
+                
+    public GetShipmentRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public GetShipmentRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
 
     private GetShipmentRequest buildRequest() {
@@ -36,9 +52,12 @@ public class GetShipmentRequestBuilder {
     }
 
     public GetShipmentResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<GetShipmentRequest, GetShipmentResponse> operation
-              = new GetShipment.Sync(sdkConfiguration, _headers);
+              = new GetShipment.Sync(sdkConfiguration, options, _headers);
         GetShipmentRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

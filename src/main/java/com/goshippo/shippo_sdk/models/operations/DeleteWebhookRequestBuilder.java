@@ -8,12 +8,16 @@ import static com.goshippo.shippo_sdk.operations.Operations.RequestOperation;
 import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.operations.DeleteWebhook;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
 import java.lang.String;
+import java.time.Duration;
+import java.util.Optional;
 
 public class DeleteWebhookRequestBuilder {
 
     private String webhookId;
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -26,6 +30,18 @@ public class DeleteWebhookRequestBuilder {
         this.webhookId = webhookId;
         return this;
     }
+                
+    public DeleteWebhookRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public DeleteWebhookRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
 
     private DeleteWebhookRequest buildRequest() {
@@ -36,9 +52,12 @@ public class DeleteWebhookRequestBuilder {
     }
 
     public DeleteWebhookResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<DeleteWebhookRequest, DeleteWebhookResponse> operation
-              = new DeleteWebhook.Sync(sdkConfiguration, _headers);
+              = new DeleteWebhook.Sync(sdkConfiguration, options, _headers);
         DeleteWebhookRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

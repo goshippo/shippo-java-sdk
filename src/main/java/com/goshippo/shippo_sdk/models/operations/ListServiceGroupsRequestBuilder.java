@@ -8,14 +8,31 @@ import static com.goshippo.shippo_sdk.operations.Operations.RequestOperation;
 import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.operations.ListServiceGroups;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
+import com.goshippo.shippo_sdk.utils.Utils;
+import java.time.Duration;
+import java.util.Optional;
 
 public class ListServiceGroupsRequestBuilder {
 
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
     public ListServiceGroupsRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
+    }
+                
+    public ListServiceGroupsRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public ListServiceGroupsRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
     }
 
 
@@ -27,9 +44,12 @@ public class ListServiceGroupsRequestBuilder {
     }
 
     public ListServiceGroupsResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<ListServiceGroupsRequest, ListServiceGroupsResponse> operation
-              = new ListServiceGroups.Sync(sdkConfiguration, _headers);
+              = new ListServiceGroups.Sync(sdkConfiguration, options, _headers);
         ListServiceGroupsRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

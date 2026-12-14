@@ -18,6 +18,7 @@ import com.goshippo.shippo_sdk.operations.CreateParcel;
 import com.goshippo.shippo_sdk.operations.GetParcel;
 import com.goshippo.shippo_sdk.operations.ListParcels;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import java.lang.Long;
 import java.lang.String;
 import java.util.Optional;
@@ -54,7 +55,7 @@ public class Parcels {
      * @throws RuntimeException subclass if the API call fails
      */
     public ListParcelsResponse listDirect() {
-        return list(Optional.empty(), Optional.empty());
+        return list(Optional.empty(), Optional.empty(), Optional.empty());
     }
 
     /**
@@ -68,6 +69,23 @@ public class Parcels {
      * @throws RuntimeException subclass if the API call fails
      */
     public ListParcelsResponse list(Optional<Long> page, Optional<Long> results) {
+        return list(page, results, Optional.empty());
+    }
+
+    /**
+     * List all parcels
+     * 
+     * <p>Returns a list of all parcel objects.
+     * 
+     * @param page The page number you want to select
+     * @param results The number of results to return per page (max 100)
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ListParcelsResponse list(
+            Optional<Long> page, Optional<Long> results,
+            Optional<Options> options) {
         ListParcelsRequest request =
             ListParcelsRequest
                 .builder()
@@ -75,7 +93,7 @@ public class Parcels {
                 .results(results)
                 .build();
         RequestOperation<ListParcelsRequest, ListParcelsResponse> operation
-              = new ListParcels.Sync(sdkConfiguration, _headers);
+              = new ListParcels.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -100,8 +118,22 @@ public class Parcels {
      * @throws RuntimeException subclass if the API call fails
      */
     public CreateParcelResponse create(CreateParcelRequestBody request) {
+        return create(request, Optional.empty());
+    }
+
+    /**
+     * Create a new parcel
+     * 
+     * <p>Creates a new parcel object.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateParcelResponse create(CreateParcelRequestBody request, Optional<Options> options) {
         RequestOperation<CreateParcelRequestBody, CreateParcelResponse> operation
-              = new CreateParcel.Sync(sdkConfiguration, _headers);
+              = new CreateParcel.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -128,13 +160,28 @@ public class Parcels {
      * @throws RuntimeException subclass if the API call fails
      */
     public GetParcelResponse get(String parcelId) {
+        return get(parcelId, Optional.empty());
+    }
+
+    /**
+     * Retrieve an existing parcel
+     * 
+     * <p>Returns parcel details using an existing parcel object ID (this will not return parcel details
+     * associated with un-purchased shipment/rate parcel object IDs).
+     * 
+     * @param parcelId Object ID of the parcel
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetParcelResponse get(String parcelId, Optional<Options> options) {
         GetParcelRequest request =
             GetParcelRequest
                 .builder()
                 .parcelId(parcelId)
                 .build();
         RequestOperation<GetParcelRequest, GetParcelResponse> operation
-              = new GetParcel.Sync(sdkConfiguration, _headers);
+              = new GetParcel.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

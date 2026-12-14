@@ -9,8 +9,10 @@ import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.models.components.EmbeddedAuthorizationRequest;
 import com.goshippo.shippo_sdk.operations.CreateEmbeddedAuthorization;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
 import java.lang.String;
+import java.time.Duration;
 import java.util.Optional;
 
 public class CreateEmbeddedAuthorizationRequestBuilder {
@@ -18,6 +20,7 @@ public class CreateEmbeddedAuthorizationRequestBuilder {
     private CreateEmbeddedAuthorizationSecurity security;
     private Optional<String> shippoAccountId = Optional.empty();
     private EmbeddedAuthorizationRequest embeddedAuthorizationRequest;
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -48,6 +51,18 @@ public class CreateEmbeddedAuthorizationRequestBuilder {
         this.embeddedAuthorizationRequest = embeddedAuthorizationRequest;
         return this;
     }
+                
+    public CreateEmbeddedAuthorizationRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public CreateEmbeddedAuthorizationRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
 
     private CreateEmbeddedAuthorizationRequest buildRequest() {
@@ -59,9 +74,14 @@ public class CreateEmbeddedAuthorizationRequestBuilder {
     }
 
     public CreateEmbeddedAuthorizationResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<CreateEmbeddedAuthorizationRequest, CreateEmbeddedAuthorizationResponse> operation
-              = new CreateEmbeddedAuthorization.Sync(sdkConfiguration, security, _headers);
+              = new CreateEmbeddedAuthorization.Sync(
+                                    sdkConfiguration, security, options,
+                                    _headers);
         CreateEmbeddedAuthorizationRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

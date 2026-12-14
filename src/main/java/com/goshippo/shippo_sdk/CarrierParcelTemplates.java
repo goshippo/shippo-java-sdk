@@ -15,6 +15,7 @@ import com.goshippo.shippo_sdk.models.operations.ListCarrierParcelTemplatesRespo
 import com.goshippo.shippo_sdk.operations.GetCarrierParcelTemplate;
 import com.goshippo.shippo_sdk.operations.ListCarrierParcelTemplates;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import java.lang.String;
 import java.util.Optional;
 
@@ -71,7 +72,7 @@ public class CarrierParcelTemplates {
      * @throws RuntimeException subclass if the API call fails
      */
     public ListCarrierParcelTemplatesResponse listDirect() {
-        return list(Optional.empty(), Optional.empty());
+        return list(Optional.empty(), Optional.empty(), Optional.empty());
     }
 
     /**
@@ -93,6 +94,31 @@ public class CarrierParcelTemplates {
      * @throws RuntimeException subclass if the API call fails
      */
     public ListCarrierParcelTemplatesResponse list(Optional<? extends Include> include, Optional<String> carrier) {
+        return list(include, carrier, Optional.empty());
+    }
+
+    /**
+     * List all carrier parcel templates
+     * 
+     * <p>List all carrier parcel template objects.
+     * 
+     * <p>Use the following query string params to filter the results as needed:
+     * 
+     * <p>- `include=all` (the default): includes templates from all carriers
+     * - `include=user`: includes templates only from carriers which the user has added (whether or not
+     * they're currently enabled)
+     * - `include=enabled`: includes templates only for carriers which the user has added and enabled
+     * - `carrier=&lt;token&gt;`: filter by specific carrier, e.g. `fedex`, `usps`
+     * 
+     * @param include filter by user or enabled
+     * @param carrier filter by specific carrier
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ListCarrierParcelTemplatesResponse list(
+            Optional<? extends Include> include, Optional<String> carrier,
+            Optional<Options> options) {
         ListCarrierParcelTemplatesRequest request =
             ListCarrierParcelTemplatesRequest
                 .builder()
@@ -100,7 +126,7 @@ public class CarrierParcelTemplates {
                 .carrier(carrier)
                 .build();
         RequestOperation<ListCarrierParcelTemplatesRequest, ListCarrierParcelTemplatesResponse> operation
-              = new ListCarrierParcelTemplates.Sync(sdkConfiguration, _headers);
+              = new ListCarrierParcelTemplates.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -127,13 +153,28 @@ public class CarrierParcelTemplates {
      * @throws RuntimeException subclass if the API call fails
      */
     public GetCarrierParcelTemplateResponse get(String carrierParcelTemplateToken) {
+        return get(carrierParcelTemplateToken, Optional.empty());
+    }
+
+    /**
+     * Retrieve a carrier parcel templates
+     * 
+     * <p>Fetches the parcel template information for a specific carrier parcel template, identified by the
+     * token.
+     * 
+     * @param carrierParcelTemplateToken The unique string representation of the carrier parcel template
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetCarrierParcelTemplateResponse get(String carrierParcelTemplateToken, Optional<Options> options) {
         GetCarrierParcelTemplateRequest request =
             GetCarrierParcelTemplateRequest
                 .builder()
                 .carrierParcelTemplateToken(carrierParcelTemplateToken)
                 .build();
         RequestOperation<GetCarrierParcelTemplateRequest, GetCarrierParcelTemplateResponse> operation
-              = new GetCarrierParcelTemplate.Sync(sdkConfiguration, _headers);
+              = new GetCarrierParcelTemplate.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

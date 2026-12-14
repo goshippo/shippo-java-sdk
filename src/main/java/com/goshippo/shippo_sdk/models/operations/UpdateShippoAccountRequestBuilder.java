@@ -9,14 +9,17 @@ import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.models.components.ShippoAccountUpdateRequest;
 import com.goshippo.shippo_sdk.operations.UpdateShippoAccount;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
 import java.lang.String;
+import java.time.Duration;
 import java.util.Optional;
 
 public class UpdateShippoAccountRequestBuilder {
 
     private String shippoAccountId;
     private Optional<? extends ShippoAccountUpdateRequest> shippoAccountUpdateRequest = Optional.empty();
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -41,6 +44,18 @@ public class UpdateShippoAccountRequestBuilder {
         this.shippoAccountUpdateRequest = shippoAccountUpdateRequest;
         return this;
     }
+                
+    public UpdateShippoAccountRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public UpdateShippoAccountRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
 
     private UpdateShippoAccountRequest buildRequest() {
@@ -52,9 +67,12 @@ public class UpdateShippoAccountRequestBuilder {
     }
 
     public UpdateShippoAccountResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<UpdateShippoAccountRequest, UpdateShippoAccountResponse> operation
-              = new UpdateShippoAccount.Sync(sdkConfiguration, _headers);
+              = new UpdateShippoAccount.Sync(sdkConfiguration, options, _headers);
         UpdateShippoAccountRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

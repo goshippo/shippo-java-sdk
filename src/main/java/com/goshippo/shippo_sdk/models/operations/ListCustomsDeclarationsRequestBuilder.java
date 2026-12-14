@@ -10,8 +10,10 @@ import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.operations.ListCustomsDeclarations;
 import com.goshippo.shippo_sdk.utils.Headers;
 import com.goshippo.shippo_sdk.utils.LazySingletonValue;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
 import java.lang.Long;
+import java.time.Duration;
 import java.util.Optional;
 
 public class ListCustomsDeclarationsRequestBuilder {
@@ -24,6 +26,7 @@ public class ListCustomsDeclarationsRequestBuilder {
                             "results",
                             "5",
                             new TypeReference<Optional<Long>>() {});
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -54,6 +57,18 @@ public class ListCustomsDeclarationsRequestBuilder {
         this.results = results;
         return this;
     }
+                
+    public ListCustomsDeclarationsRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public ListCustomsDeclarationsRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
 
     private ListCustomsDeclarationsRequest buildRequest() {
@@ -71,9 +86,12 @@ public class ListCustomsDeclarationsRequestBuilder {
     }
 
     public ListCustomsDeclarationsResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<ListCustomsDeclarationsRequest, ListCustomsDeclarationsResponse> operation
-              = new ListCustomsDeclarations.Sync(sdkConfiguration, _headers);
+              = new ListCustomsDeclarations.Sync(sdkConfiguration, options, _headers);
         ListCustomsDeclarationsRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

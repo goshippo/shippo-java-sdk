@@ -101,8 +101,7 @@ public class Address {
      * <p>Name of a city. When creating a Quote Address, sending a city is optional but will yield more
      * accurate Rates.
      * Please bear in mind that city names may be ambiguous (there are 34 Springfields in the US). Pass in
-     * a state
-     * or a ZIP code (see below), if known, it will yield more accurate results.
+     * a state or a ZIP code (see below), if known, to get more accurate results.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -117,10 +116,10 @@ public class Address {
      * **required for purchase for some countries**
      * 
      * <p>State/Province values are required for shipments from/to the US, AU, and CA. UPS requires province
-     * for some
-     * countries (i.e Ireland). To receive more accurate quotes, passing this field is recommended. Most
-     * carriers
-     * only accept two or three character state abbreviations.
+     * for some countries (i.e. Ireland).
+     * 
+     * <p>To receive more accurate quotes, passing this field is recommended. Most carriers only accept two or
+     * three character state abbreviations.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -134,9 +133,8 @@ public class Address {
     /**
      * **required for purchase**
      * 
-     * <p>Postal code of an Address. When creating a Quote Addresses, sending a ZIP is optional but will yield
-     * more
-     * accurate Rates.
+     * <p>Postal code of an Address. When creating a Quote Address, sending a ZIP is optional but will yield
+     * more accurate Rates.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -162,9 +160,8 @@ public class Address {
 
     /**
      * Addresses containing a phone number allow carriers to call the recipient when delivering the Parcel.
-     * This
-     * increases the probability of delivery and helps to avoid accessorial charges after a Parcel has been
-     * shipped.
+     * This increases the probability of delivery and helps to avoid accessorial charges after a Parcel has
+     * been shipped.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -195,8 +192,8 @@ public class Address {
     private Optional<Boolean> isResidential;
 
     /**
-     * A string of up to 100 characters that can be filled with any additional information you want
-     * to attach to the object.
+     * A string of up to 100 characters that can be filled with any additional information you want to
+     * attach to the object.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("metadata")
@@ -250,10 +247,8 @@ public class Address {
 
     /**
      * Date and time of last Address update. Since you cannot update Addresses after they were created,
-     * this time
-     * stamp reflects the time when the Address was changed by Shippo's systems for the last time, e.g.,
-     * during the
-     * approximation of one or more values.
+     * this time stamp reflects the time when the Address was changed by Shippo's systems for the last
+     * time, e.g., during the approximation of one or more values.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("object_updated")
@@ -261,8 +256,8 @@ public class Address {
 
     /**
      * Object that contains information regarding if an address had been validated or not. Also contains
-     * any messages
-     * generated during validation. Children keys are `is_valid`(boolean) and `messages`(array).
+     * any messages generated during validation. Children keys are `is_valid`(boolean) and
+     * `messages`(array).
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("validation_results")
@@ -445,8 +440,7 @@ public class Address {
      * <p>Name of a city. When creating a Quote Address, sending a city is optional but will yield more
      * accurate Rates.
      * Please bear in mind that city names may be ambiguous (there are 34 Springfields in the US). Pass in
-     * a state
-     * or a ZIP code (see below), if known, it will yield more accurate results.
+     * a state or a ZIP code (see below), if known, to get more accurate results.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -462,10 +456,10 @@ public class Address {
      * **required for purchase for some countries**
      * 
      * <p>State/Province values are required for shipments from/to the US, AU, and CA. UPS requires province
-     * for some
-     * countries (i.e Ireland). To receive more accurate quotes, passing this field is recommended. Most
-     * carriers
-     * only accept two or three character state abbreviations.
+     * for some countries (i.e. Ireland).
+     * 
+     * <p>To receive more accurate quotes, passing this field is recommended. Most carriers only accept two or
+     * three character state abbreviations.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -480,9 +474,8 @@ public class Address {
     /**
      * **required for purchase**
      * 
-     * <p>Postal code of an Address. When creating a Quote Addresses, sending a ZIP is optional but will yield
-     * more
-     * accurate Rates.
+     * <p>Postal code of an Address. When creating a Quote Address, sending a ZIP is optional but will yield
+     * more accurate Rates.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -511,9 +504,8 @@ public class Address {
 
     /**
      * Addresses containing a phone number allow carriers to call the recipient when delivering the Parcel.
-     * This
-     * increases the probability of delivery and helps to avoid accessorial charges after a Parcel has been
-     * shipped.
+     * This increases the probability of delivery and helps to avoid accessorial charges after a Parcel has
+     * been shipped.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -546,8 +538,8 @@ public class Address {
     }
 
     /**
-     * A string of up to 100 characters that can be filled with any additional information you want
-     * to attach to the object.
+     * A string of up to 100 characters that can be filled with any additional information you want to
+     * attach to the object.
      */
     @JsonIgnore
     public Optional<String> metadata() {
@@ -610,10 +602,8 @@ public class Address {
 
     /**
      * Date and time of last Address update. Since you cannot update Addresses after they were created,
-     * this time
-     * stamp reflects the time when the Address was changed by Shippo's systems for the last time, e.g.,
-     * during the
-     * approximation of one or more values.
+     * this time stamp reflects the time when the Address was changed by Shippo's systems for the last
+     * time, e.g., during the approximation of one or more values.
      */
     @JsonIgnore
     public Optional<OffsetDateTime> objectUpdated() {
@@ -622,8 +612,8 @@ public class Address {
 
     /**
      * Object that contains information regarding if an address had been validated or not. Also contains
-     * any messages
-     * generated during validation. Children keys are `is_valid`(boolean) and `messages`(array).
+     * any messages generated during validation. Children keys are `is_valid`(boolean) and
+     * `messages`(array).
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -826,8 +816,7 @@ public class Address {
      * <p>Name of a city. When creating a Quote Address, sending a city is optional but will yield more
      * accurate Rates.
      * Please bear in mind that city names may be ambiguous (there are 34 Springfields in the US). Pass in
-     * a state
-     * or a ZIP code (see below), if known, it will yield more accurate results.
+     * a state or a ZIP code (see below), if known, to get more accurate results.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -847,8 +836,7 @@ public class Address {
      * <p>Name of a city. When creating a Quote Address, sending a city is optional but will yield more
      * accurate Rates.
      * Please bear in mind that city names may be ambiguous (there are 34 Springfields in the US). Pass in
-     * a state
-     * or a ZIP code (see below), if known, it will yield more accurate results.
+     * a state or a ZIP code (see below), if known, to get more accurate results.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -865,10 +853,10 @@ public class Address {
      * **required for purchase for some countries**
      * 
      * <p>State/Province values are required for shipments from/to the US, AU, and CA. UPS requires province
-     * for some
-     * countries (i.e Ireland). To receive more accurate quotes, passing this field is recommended. Most
-     * carriers
-     * only accept two or three character state abbreviations.
+     * for some countries (i.e. Ireland).
+     * 
+     * <p>To receive more accurate quotes, passing this field is recommended. Most carriers only accept two or
+     * three character state abbreviations.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -886,10 +874,10 @@ public class Address {
      * **required for purchase for some countries**
      * 
      * <p>State/Province values are required for shipments from/to the US, AU, and CA. UPS requires province
-     * for some
-     * countries (i.e Ireland). To receive more accurate quotes, passing this field is recommended. Most
-     * carriers
-     * only accept two or three character state abbreviations.
+     * for some countries (i.e. Ireland).
+     * 
+     * <p>To receive more accurate quotes, passing this field is recommended. Most carriers only accept two or
+     * three character state abbreviations.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -905,9 +893,8 @@ public class Address {
     /**
      * **required for purchase**
      * 
-     * <p>Postal code of an Address. When creating a Quote Addresses, sending a ZIP is optional but will yield
-     * more
-     * accurate Rates.
+     * <p>Postal code of an Address. When creating a Quote Address, sending a ZIP is optional but will yield
+     * more accurate Rates.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -924,9 +911,8 @@ public class Address {
     /**
      * **required for purchase**
      * 
-     * <p>Postal code of an Address. When creating a Quote Addresses, sending a ZIP is optional but will yield
-     * more
-     * accurate Rates.
+     * <p>Postal code of an Address. When creating a Quote Address, sending a ZIP is optional but will yield
+     * more accurate Rates.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -957,9 +943,8 @@ public class Address {
 
     /**
      * Addresses containing a phone number allow carriers to call the recipient when delivering the Parcel.
-     * This
-     * increases the probability of delivery and helps to avoid accessorial charges after a Parcel has been
-     * shipped.
+     * This increases the probability of delivery and helps to avoid accessorial charges after a Parcel has
+     * been shipped.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -976,9 +961,8 @@ public class Address {
 
     /**
      * Addresses containing a phone number allow carriers to call the recipient when delivering the Parcel.
-     * This
-     * increases the probability of delivery and helps to avoid accessorial charges after a Parcel has been
-     * shipped.
+     * This increases the probability of delivery and helps to avoid accessorial charges after a Parcel has
+     * been shipped.
      * 
      * <p>**Carrier-Specific Constraints:**
      * | Carrier | Constraints |
@@ -1037,8 +1021,8 @@ public class Address {
     }
 
     /**
-     * A string of up to 100 characters that can be filled with any additional information you want
-     * to attach to the object.
+     * A string of up to 100 characters that can be filled with any additional information you want to
+     * attach to the object.
      */
     public Address withMetadata(String metadata) {
         Utils.checkNotNull(metadata, "metadata");
@@ -1048,8 +1032,8 @@ public class Address {
 
 
     /**
-     * A string of up to 100 characters that can be filled with any additional information you want
-     * to attach to the object.
+     * A string of up to 100 characters that can be filled with any additional information you want to
+     * attach to the object.
      */
     public Address withMetadata(Optional<String> metadata) {
         Utils.checkNotNull(metadata, "metadata");
@@ -1181,10 +1165,8 @@ public class Address {
 
     /**
      * Date and time of last Address update. Since you cannot update Addresses after they were created,
-     * this time
-     * stamp reflects the time when the Address was changed by Shippo's systems for the last time, e.g.,
-     * during the
-     * approximation of one or more values.
+     * this time stamp reflects the time when the Address was changed by Shippo's systems for the last
+     * time, e.g., during the approximation of one or more values.
      */
     public Address withObjectUpdated(OffsetDateTime objectUpdated) {
         Utils.checkNotNull(objectUpdated, "objectUpdated");
@@ -1195,10 +1177,8 @@ public class Address {
 
     /**
      * Date and time of last Address update. Since you cannot update Addresses after they were created,
-     * this time
-     * stamp reflects the time when the Address was changed by Shippo's systems for the last time, e.g.,
-     * during the
-     * approximation of one or more values.
+     * this time stamp reflects the time when the Address was changed by Shippo's systems for the last
+     * time, e.g., during the approximation of one or more values.
      */
     public Address withObjectUpdated(Optional<OffsetDateTime> objectUpdated) {
         Utils.checkNotNull(objectUpdated, "objectUpdated");
@@ -1208,8 +1188,8 @@ public class Address {
 
     /**
      * Object that contains information regarding if an address had been validated or not. Also contains
-     * any messages
-     * generated during validation. Children keys are `is_valid`(boolean) and `messages`(array).
+     * any messages generated during validation. Children keys are `is_valid`(boolean) and
+     * `messages`(array).
      */
     public Address withValidationResults(AddressValidationResults validationResults) {
         Utils.checkNotNull(validationResults, "validationResults");
@@ -1220,8 +1200,8 @@ public class Address {
 
     /**
      * Object that contains information regarding if an address had been validated or not. Also contains
-     * any messages
-     * generated during validation. Children keys are `is_valid`(boolean) and `messages`(array).
+     * any messages generated during validation. Children keys are `is_valid`(boolean) and
+     * `messages`(array).
      */
     public Address withValidationResults(Optional<? extends AddressValidationResults> validationResults) {
         Utils.checkNotNull(validationResults, "validationResults");
@@ -1560,8 +1540,7 @@ public class Address {
          * <p>Name of a city. When creating a Quote Address, sending a city is optional but will yield more
          * accurate Rates.
          * Please bear in mind that city names may be ambiguous (there are 34 Springfields in the US). Pass in
-         * a state
-         * or a ZIP code (see below), if known, it will yield more accurate results.
+         * a state or a ZIP code (see below), if known, to get more accurate results.
          * 
          * <p>**Carrier-Specific Constraints:**
          * | Carrier | Constraints |
@@ -1580,8 +1559,7 @@ public class Address {
          * <p>Name of a city. When creating a Quote Address, sending a city is optional but will yield more
          * accurate Rates.
          * Please bear in mind that city names may be ambiguous (there are 34 Springfields in the US). Pass in
-         * a state
-         * or a ZIP code (see below), if known, it will yield more accurate results.
+         * a state or a ZIP code (see below), if known, to get more accurate results.
          * 
          * <p>**Carrier-Specific Constraints:**
          * | Carrier | Constraints |
@@ -1599,10 +1577,10 @@ public class Address {
          * **required for purchase for some countries**
          * 
          * <p>State/Province values are required for shipments from/to the US, AU, and CA. UPS requires province
-         * for some
-         * countries (i.e Ireland). To receive more accurate quotes, passing this field is recommended. Most
-         * carriers
-         * only accept two or three character state abbreviations.
+         * for some countries (i.e. Ireland).
+         * 
+         * <p>To receive more accurate quotes, passing this field is recommended. Most carriers only accept two or
+         * three character state abbreviations.
          * 
          * <p>**Carrier-Specific Constraints:**
          * | Carrier | Constraints |
@@ -1619,10 +1597,10 @@ public class Address {
          * **required for purchase for some countries**
          * 
          * <p>State/Province values are required for shipments from/to the US, AU, and CA. UPS requires province
-         * for some
-         * countries (i.e Ireland). To receive more accurate quotes, passing this field is recommended. Most
-         * carriers
-         * only accept two or three character state abbreviations.
+         * for some countries (i.e. Ireland).
+         * 
+         * <p>To receive more accurate quotes, passing this field is recommended. Most carriers only accept two or
+         * three character state abbreviations.
          * 
          * <p>**Carrier-Specific Constraints:**
          * | Carrier | Constraints |
@@ -1639,9 +1617,8 @@ public class Address {
         /**
          * **required for purchase**
          * 
-         * <p>Postal code of an Address. When creating a Quote Addresses, sending a ZIP is optional but will yield
-         * more
-         * accurate Rates.
+         * <p>Postal code of an Address. When creating a Quote Address, sending a ZIP is optional but will yield
+         * more accurate Rates.
          * 
          * <p>**Carrier-Specific Constraints:**
          * | Carrier | Constraints |
@@ -1657,9 +1634,8 @@ public class Address {
         /**
          * **required for purchase**
          * 
-         * <p>Postal code of an Address. When creating a Quote Addresses, sending a ZIP is optional but will yield
-         * more
-         * accurate Rates.
+         * <p>Postal code of an Address. When creating a Quote Address, sending a ZIP is optional but will yield
+         * more accurate Rates.
          * 
          * <p>**Carrier-Specific Constraints:**
          * | Carrier | Constraints |
@@ -1692,9 +1668,8 @@ public class Address {
 
         /**
          * Addresses containing a phone number allow carriers to call the recipient when delivering the Parcel.
-         * This
-         * increases the probability of delivery and helps to avoid accessorial charges after a Parcel has been
-         * shipped.
+         * This increases the probability of delivery and helps to avoid accessorial charges after a Parcel has
+         * been shipped.
          * 
          * <p>**Carrier-Specific Constraints:**
          * | Carrier | Constraints |
@@ -1710,9 +1685,8 @@ public class Address {
 
         /**
          * Addresses containing a phone number allow carriers to call the recipient when delivering the Parcel.
-         * This
-         * increases the probability of delivery and helps to avoid accessorial charges after a Parcel has been
-         * shipped.
+         * This increases the probability of delivery and helps to avoid accessorial charges after a Parcel has
+         * been shipped.
          * 
          * <p>**Carrier-Specific Constraints:**
          * | Carrier | Constraints |
@@ -1772,8 +1746,8 @@ public class Address {
 
 
         /**
-         * A string of up to 100 characters that can be filled with any additional information you want
-         * to attach to the object.
+         * A string of up to 100 characters that can be filled with any additional information you want to
+         * attach to the object.
          */
         public Builder metadata(String metadata) {
             Utils.checkNotNull(metadata, "metadata");
@@ -1782,8 +1756,8 @@ public class Address {
         }
 
         /**
-         * A string of up to 100 characters that can be filled with any additional information you want
-         * to attach to the object.
+         * A string of up to 100 characters that can be filled with any additional information you want to
+         * attach to the object.
          */
         public Builder metadata(Optional<String> metadata) {
             Utils.checkNotNull(metadata, "metadata");
@@ -1916,10 +1890,8 @@ public class Address {
 
         /**
          * Date and time of last Address update. Since you cannot update Addresses after they were created,
-         * this time
-         * stamp reflects the time when the Address was changed by Shippo's systems for the last time, e.g.,
-         * during the
-         * approximation of one or more values.
+         * this time stamp reflects the time when the Address was changed by Shippo's systems for the last
+         * time, e.g., during the approximation of one or more values.
          */
         public Builder objectUpdated(OffsetDateTime objectUpdated) {
             Utils.checkNotNull(objectUpdated, "objectUpdated");
@@ -1929,10 +1901,8 @@ public class Address {
 
         /**
          * Date and time of last Address update. Since you cannot update Addresses after they were created,
-         * this time
-         * stamp reflects the time when the Address was changed by Shippo's systems for the last time, e.g.,
-         * during the
-         * approximation of one or more values.
+         * this time stamp reflects the time when the Address was changed by Shippo's systems for the last
+         * time, e.g., during the approximation of one or more values.
          */
         public Builder objectUpdated(Optional<OffsetDateTime> objectUpdated) {
             Utils.checkNotNull(objectUpdated, "objectUpdated");
@@ -1943,8 +1913,8 @@ public class Address {
 
         /**
          * Object that contains information regarding if an address had been validated or not. Also contains
-         * any messages
-         * generated during validation. Children keys are `is_valid`(boolean) and `messages`(array).
+         * any messages generated during validation. Children keys are `is_valid`(boolean) and
+         * `messages`(array).
          */
         public Builder validationResults(AddressValidationResults validationResults) {
             Utils.checkNotNull(validationResults, "validationResults");
@@ -1954,8 +1924,8 @@ public class Address {
 
         /**
          * Object that contains information regarding if an address had been validated or not. Also contains
-         * any messages
-         * generated during validation. Children keys are `is_valid`(boolean) and `messages`(array).
+         * any messages generated during validation. Children keys are `is_valid`(boolean) and
+         * `messages`(array).
          */
         public Builder validationResults(Optional<? extends AddressValidationResults> validationResults) {
             Utils.checkNotNull(validationResults, "validationResults");

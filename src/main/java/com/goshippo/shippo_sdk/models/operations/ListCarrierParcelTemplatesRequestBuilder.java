@@ -8,14 +8,17 @@ import static com.goshippo.shippo_sdk.operations.Operations.RequestOperation;
 import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.operations.ListCarrierParcelTemplates;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
 import java.lang.String;
+import java.time.Duration;
 import java.util.Optional;
 
 public class ListCarrierParcelTemplatesRequestBuilder {
 
     private Optional<? extends Include> include = Optional.empty();
     private Optional<String> carrier = Optional.empty();
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -46,6 +49,18 @@ public class ListCarrierParcelTemplatesRequestBuilder {
         this.carrier = carrier;
         return this;
     }
+                
+    public ListCarrierParcelTemplatesRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public ListCarrierParcelTemplatesRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
 
     private ListCarrierParcelTemplatesRequest buildRequest() {
@@ -57,9 +72,12 @@ public class ListCarrierParcelTemplatesRequestBuilder {
     }
 
     public ListCarrierParcelTemplatesResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<ListCarrierParcelTemplatesRequest, ListCarrierParcelTemplatesResponse> operation
-              = new ListCarrierParcelTemplates.Sync(sdkConfiguration, _headers);
+              = new ListCarrierParcelTemplates.Sync(sdkConfiguration, options, _headers);
         ListCarrierParcelTemplatesRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

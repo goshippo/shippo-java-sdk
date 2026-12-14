@@ -10,6 +10,8 @@ import com.goshippo.shippo_sdk.models.operations.CreatePickupRequestBuilder;
 import com.goshippo.shippo_sdk.models.operations.CreatePickupResponse;
 import com.goshippo.shippo_sdk.operations.CreatePickup;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
+import java.util.Optional;
 
 /**
  * A pickup is when you schedule a carrier to collect a package for delivery.
@@ -47,8 +49,23 @@ public class Pickups {
      * @throws RuntimeException subclass if the API call fails
      */
     public CreatePickupResponse create(PickupBase request) {
+        return create(request, Optional.empty());
+    }
+
+    /**
+     * Create a pickup
+     * 
+     * <p>Creates a pickup object. This request is for a carrier to come to a specified location to take a
+     * package for shipping.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreatePickupResponse create(PickupBase request, Optional<Options> options) {
         RequestOperation<PickupBase, CreatePickupResponse> operation
-              = new CreatePickup.Sync(sdkConfiguration, _headers);
+              = new CreatePickup.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

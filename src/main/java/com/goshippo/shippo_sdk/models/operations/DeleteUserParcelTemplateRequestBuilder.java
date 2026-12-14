@@ -8,12 +8,16 @@ import static com.goshippo.shippo_sdk.operations.Operations.RequestOperation;
 import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.operations.DeleteUserParcelTemplate;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
 import java.lang.String;
+import java.time.Duration;
+import java.util.Optional;
 
 public class DeleteUserParcelTemplateRequestBuilder {
 
     private String userParcelTemplateObjectId;
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -26,6 +30,18 @@ public class DeleteUserParcelTemplateRequestBuilder {
         this.userParcelTemplateObjectId = userParcelTemplateObjectId;
         return this;
     }
+                
+    public DeleteUserParcelTemplateRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public DeleteUserParcelTemplateRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
 
     private DeleteUserParcelTemplateRequest buildRequest() {
@@ -36,9 +52,12 @@ public class DeleteUserParcelTemplateRequestBuilder {
     }
 
     public DeleteUserParcelTemplateResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<DeleteUserParcelTemplateRequest, DeleteUserParcelTemplateResponse> operation
-              = new DeleteUserParcelTemplate.Sync(sdkConfiguration, _headers);
+              = new DeleteUserParcelTemplate.Sync(sdkConfiguration, options, _headers);
         DeleteUserParcelTemplateRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

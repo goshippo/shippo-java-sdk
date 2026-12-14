@@ -8,12 +8,16 @@ import static com.goshippo.shippo_sdk.operations.Operations.RequestOperation;
 import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.operations.GetRate;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
 import java.lang.String;
+import java.time.Duration;
+import java.util.Optional;
 
 public class GetRateRequestBuilder {
 
     private String rateId;
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -26,6 +30,18 @@ public class GetRateRequestBuilder {
         this.rateId = rateId;
         return this;
     }
+                
+    public GetRateRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public GetRateRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
 
     private GetRateRequest buildRequest() {
@@ -36,9 +52,12 @@ public class GetRateRequestBuilder {
     }
 
     public GetRateResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<GetRateRequest, GetRateResponse> operation
-              = new GetRate.Sync(sdkConfiguration, _headers);
+              = new GetRate.Sync(sdkConfiguration, options, _headers);
         GetRateRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

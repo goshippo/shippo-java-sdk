@@ -18,7 +18,9 @@ import com.goshippo.shippo_sdk.operations.CreateOrder;
 import com.goshippo.shippo_sdk.operations.GetOrder;
 import com.goshippo.shippo_sdk.operations.ListOrders;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import java.lang.String;
+import java.util.Optional;
 
 /**
  * An order is a request from a customer to purchase goods from a merchant.
@@ -55,8 +57,22 @@ public class Orders {
      * @throws RuntimeException subclass if the API call fails
      */
     public ListOrdersResponse list(ListOrdersRequest request) {
+        return list(request, Optional.empty());
+    }
+
+    /**
+     * List all orders
+     * 
+     * <p>Returns a list of all order objects.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ListOrdersResponse list(ListOrdersRequest request, Optional<Options> options) {
         RequestOperation<ListOrdersRequest, ListOrdersResponse> operation
-              = new ListOrders.Sync(sdkConfiguration, _headers);
+              = new ListOrders.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -81,8 +97,22 @@ public class Orders {
      * @throws RuntimeException subclass if the API call fails
      */
     public CreateOrderResponse create(OrderCreateRequest request) {
+        return create(request, Optional.empty());
+    }
+
+    /**
+     * Create a new order
+     * 
+     * <p>Creates a new order object.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateOrderResponse create(OrderCreateRequest request, Optional<Options> options) {
         RequestOperation<OrderCreateRequest, CreateOrderResponse> operation
-              = new CreateOrder.Sync(sdkConfiguration, _headers);
+              = new CreateOrder.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
@@ -107,13 +137,27 @@ public class Orders {
      * @throws RuntimeException subclass if the API call fails
      */
     public GetOrderResponse get(String orderId) {
+        return get(orderId, Optional.empty());
+    }
+
+    /**
+     * Retrieve an order
+     * 
+     * <p>Retrieves an existing order using an object ID.
+     * 
+     * @param orderId Object ID of the order
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetOrderResponse get(String orderId, Optional<Options> options) {
         GetOrderRequest request =
             GetOrderRequest
                 .builder()
                 .orderId(orderId)
                 .build();
         RequestOperation<GetOrderRequest, GetOrderResponse> operation
-              = new GetOrder.Sync(sdkConfiguration, _headers);
+              = new GetOrder.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

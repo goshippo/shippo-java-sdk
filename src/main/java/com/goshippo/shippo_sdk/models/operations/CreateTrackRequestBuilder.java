@@ -9,8 +9,10 @@ import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.models.components.TracksRequest;
 import com.goshippo.shippo_sdk.operations.CreateTrack;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
 import java.lang.String;
+import java.time.Duration;
 import java.util.Optional;
 
 public class CreateTrackRequestBuilder {
@@ -18,6 +20,7 @@ public class CreateTrackRequestBuilder {
     private String carrier;
     private Optional<String> metadata = Optional.empty();
     private String trackingNumber;
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -48,6 +51,18 @@ public class CreateTrackRequestBuilder {
         this.trackingNumber = trackingNumber;
         return this;
     }
+                
+    public CreateTrackRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public CreateTrackRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
 
     private TracksRequest buildRequest() {
@@ -60,9 +75,12 @@ public class CreateTrackRequestBuilder {
     }
 
     public CreateTrackResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<TracksRequest, CreateTrackResponse> operation
-              = new CreateTrack.Sync(sdkConfiguration, _headers);
+              = new CreateTrack.Sync(sdkConfiguration, options, _headers);
         TracksRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

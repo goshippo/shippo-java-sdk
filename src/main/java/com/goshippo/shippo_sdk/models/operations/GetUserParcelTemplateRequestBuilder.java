@@ -8,12 +8,16 @@ import static com.goshippo.shippo_sdk.operations.Operations.RequestOperation;
 import com.goshippo.shippo_sdk.SDKConfiguration;
 import com.goshippo.shippo_sdk.operations.GetUserParcelTemplate;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import com.goshippo.shippo_sdk.utils.Utils;
 import java.lang.String;
+import java.time.Duration;
+import java.util.Optional;
 
 public class GetUserParcelTemplateRequestBuilder {
 
     private String userParcelTemplateObjectId;
+    private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
 
@@ -26,6 +30,18 @@ public class GetUserParcelTemplateRequestBuilder {
         this.userParcelTemplateObjectId = userParcelTemplateObjectId;
         return this;
     }
+                
+    public GetUserParcelTemplateRequestBuilder timeout(Duration timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = Optional.of(timeout);
+        return this;
+    }
+
+    public GetUserParcelTemplateRequestBuilder timeout(Optional<Duration> timeout) {
+        Utils.checkNotNull(timeout, "timeout");
+        this.timeout = timeout;
+        return this;
+    }
 
 
     private GetUserParcelTemplateRequest buildRequest() {
@@ -36,9 +52,12 @@ public class GetUserParcelTemplateRequestBuilder {
     }
 
     public GetUserParcelTemplateResponse call() {
-        
+        Optional<Options> options = Optional.of(Options.builder()
+            .timeout(timeout)
+            .build());
+
         RequestOperation<GetUserParcelTemplateRequest, GetUserParcelTemplateResponse> operation
-              = new GetUserParcelTemplate.Sync(sdkConfiguration, _headers);
+              = new GetUserParcelTemplate.Sync(sdkConfiguration, options, _headers);
         GetUserParcelTemplateRequest request = buildRequest();
 
         return operation.handleResponse(operation.doRequest(request));

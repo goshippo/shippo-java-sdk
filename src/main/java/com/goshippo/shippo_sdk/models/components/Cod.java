@@ -37,7 +37,7 @@ public class Cod {
     /**
      * Secured funds include money orders, certified cheques and others (see
      * [UPS](https://www.ups.com/content/us/en/shipping/time/service/value_added/cod.html) for details).
-     * If no payment_method inputted the value defaults to "ANY".)
+     * If no `payment_method` is provided, the value defaults to "ANY".
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("payment_method")
@@ -79,7 +79,7 @@ public class Cod {
     /**
      * Secured funds include money orders, certified cheques and others (see
      * [UPS](https://www.ups.com/content/us/en/shipping/time/service/value_added/cod.html) for details).
-     * If no payment_method inputted the value defaults to "ANY".)
+     * If no `payment_method` is provided, the value defaults to "ANY".
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -133,7 +133,7 @@ public class Cod {
     /**
      * Secured funds include money orders, certified cheques and others (see
      * [UPS](https://www.ups.com/content/us/en/shipping/time/service/value_added/cod.html) for details).
-     * If no payment_method inputted the value defaults to "ANY".)
+     * If no `payment_method` is provided, the value defaults to "ANY".
      */
     public Cod withPaymentMethod(PaymentMethod paymentMethod) {
         Utils.checkNotNull(paymentMethod, "paymentMethod");
@@ -145,7 +145,7 @@ public class Cod {
     /**
      * Secured funds include money orders, certified cheques and others (see
      * [UPS](https://www.ups.com/content/us/en/shipping/time/service/value_added/cod.html) for details).
-     * If no payment_method inputted the value defaults to "ANY".)
+     * If no `payment_method` is provided, the value defaults to "ANY".
      */
     public Cod withPaymentMethod(Optional<? extends PaymentMethod> paymentMethod) {
         Utils.checkNotNull(paymentMethod, "paymentMethod");
@@ -237,7 +237,7 @@ public class Cod {
         /**
          * Secured funds include money orders, certified cheques and others (see
          * [UPS](https://www.ups.com/content/us/en/shipping/time/service/value_added/cod.html) for details).
-         * If no payment_method inputted the value defaults to "ANY".)
+         * If no `payment_method` is provided, the value defaults to "ANY".
          */
         public Builder paymentMethod(PaymentMethod paymentMethod) {
             Utils.checkNotNull(paymentMethod, "paymentMethod");
@@ -248,7 +248,7 @@ public class Cod {
         /**
          * Secured funds include money orders, certified cheques and others (see
          * [UPS](https://www.ups.com/content/us/en/shipping/time/service/value_added/cod.html) for details).
-         * If no payment_method inputted the value defaults to "ANY".)
+         * If no `payment_method` is provided, the value defaults to "ANY".
          */
         public Builder paymentMethod(Optional<? extends PaymentMethod> paymentMethod) {
             Utils.checkNotNull(paymentMethod, "paymentMethod");

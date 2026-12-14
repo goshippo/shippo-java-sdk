@@ -12,13 +12,14 @@ import com.goshippo.shippo_sdk.models.operations.CreateEmbeddedAuthorizationResp
 import com.goshippo.shippo_sdk.models.operations.CreateEmbeddedAuthorizationSecurity;
 import com.goshippo.shippo_sdk.operations.CreateEmbeddedAuthorization;
 import com.goshippo.shippo_sdk.utils.Headers;
+import com.goshippo.shippo_sdk.utils.Options;
 import java.lang.String;
 import java.util.Optional;
 
 /**
- * Mint short-lived JSON Web Tokens (JWTs) for client-side applications, so you never ship a
- * long-lived API token to the browser. Authenticate the request with a Shippo API token or an
- * OAuth bearer token, then pass the returned token as `Authorization: JWT &lt;JWT_TOKEN&gt;`.
+ * Mint short-lived JSON Web Tokens (JWTs) for client-side applications, so you never ship a long-lived
+ * API token to the browser. Authenticate the request with a Shippo API token or an OAuth bearer token,
+ * then pass the returned token as `Authorization: JWT &lt;JWT_TOKEN&gt;`.
  * See our [Authentication using JWT
  * guide](https://docs.goshippo.com/docs/guides_general/authentication_using_jwt/) for details.
  */
@@ -33,16 +34,16 @@ public class EmbeddedAuthorization {
     /**
      * Create a JWT
      * 
-     * <p>Creates a short-lived JSON Web Token (JWT) that client-side applications can use
-     * to authenticate against the Shippo API without exposing a long-lived API token.
+     * <p>Creates a short-lived JSON Web Token (JWT) that client-side applications can use to authenticate
+     * against the Shippo API without exposing a long-lived API token.
      * 
-     * <p>Authenticate this request with either a Shippo API token
-     * (`Authorization: ShippoToken &lt;API_TOKEN&gt;`) or an OAuth bearer token
-     * (`Authorization: Bearer &lt;OAUTH_BEARER_TOKEN&gt;`). Platform accounts can mint a token
-     * on behalf of a Managed Shippo Account by setting the `SHIPPO-ACCOUNT-ID` header.
+     * <p>Authenticate this request with either a Shippo API token (`Authorization: ShippoToken
+     * &lt;API_TOKEN&gt;`) or an OAuth bearer token (`Authorization: Bearer &lt;OAUTH_BEARER_TOKEN&gt;`).
+     * Platform accounts can mint a token on behalf of a Managed Shippo Account by setting the
+     * `SHIPPO-ACCOUNT-ID` header.
      * 
-     * <p>The returned token is valid for 12 hours. Send it on subsequent requests as
-     * `Authorization: JWT &lt;JWT_TOKEN&gt;`.
+     * <p>The returned token is valid for 12 hours. Send it on subsequent requests as `Authorization: JWT
+     * &lt;JWT_TOKEN&gt;`.
      * 
      * @return The call builder
      */
@@ -53,16 +54,16 @@ public class EmbeddedAuthorization {
     /**
      * Create a JWT
      * 
-     * <p>Creates a short-lived JSON Web Token (JWT) that client-side applications can use
-     * to authenticate against the Shippo API without exposing a long-lived API token.
+     * <p>Creates a short-lived JSON Web Token (JWT) that client-side applications can use to authenticate
+     * against the Shippo API without exposing a long-lived API token.
      * 
-     * <p>Authenticate this request with either a Shippo API token
-     * (`Authorization: ShippoToken &lt;API_TOKEN&gt;`) or an OAuth bearer token
-     * (`Authorization: Bearer &lt;OAUTH_BEARER_TOKEN&gt;`). Platform accounts can mint a token
-     * on behalf of a Managed Shippo Account by setting the `SHIPPO-ACCOUNT-ID` header.
+     * <p>Authenticate this request with either a Shippo API token (`Authorization: ShippoToken
+     * &lt;API_TOKEN&gt;`) or an OAuth bearer token (`Authorization: Bearer &lt;OAUTH_BEARER_TOKEN&gt;`).
+     * Platform accounts can mint a token on behalf of a Managed Shippo Account by setting the
+     * `SHIPPO-ACCOUNT-ID` header.
      * 
-     * <p>The returned token is valid for 12 hours. Send it on subsequent requests as
-     * `Authorization: JWT &lt;JWT_TOKEN&gt;`.
+     * <p>The returned token is valid for 12 hours. Send it on subsequent requests as `Authorization: JWT
+     * &lt;JWT_TOKEN&gt;`.
      * 
      * @param security The security details to use for authentication.
      * @param embeddedAuthorizationRequest 
@@ -70,26 +71,26 @@ public class EmbeddedAuthorization {
      * @throws RuntimeException subclass if the API call fails
      */
     public CreateEmbeddedAuthorizationResponse create(CreateEmbeddedAuthorizationSecurity security, EmbeddedAuthorizationRequest embeddedAuthorizationRequest) {
-        return create(security, Optional.empty(), embeddedAuthorizationRequest);
+        return create(security, Optional.empty(), embeddedAuthorizationRequest,
+            Optional.empty());
     }
 
     /**
      * Create a JWT
      * 
-     * <p>Creates a short-lived JSON Web Token (JWT) that client-side applications can use
-     * to authenticate against the Shippo API without exposing a long-lived API token.
+     * <p>Creates a short-lived JSON Web Token (JWT) that client-side applications can use to authenticate
+     * against the Shippo API without exposing a long-lived API token.
      * 
-     * <p>Authenticate this request with either a Shippo API token
-     * (`Authorization: ShippoToken &lt;API_TOKEN&gt;`) or an OAuth bearer token
-     * (`Authorization: Bearer &lt;OAUTH_BEARER_TOKEN&gt;`). Platform accounts can mint a token
-     * on behalf of a Managed Shippo Account by setting the `SHIPPO-ACCOUNT-ID` header.
+     * <p>Authenticate this request with either a Shippo API token (`Authorization: ShippoToken
+     * &lt;API_TOKEN&gt;`) or an OAuth bearer token (`Authorization: Bearer &lt;OAUTH_BEARER_TOKEN&gt;`).
+     * Platform accounts can mint a token on behalf of a Managed Shippo Account by setting the
+     * `SHIPPO-ACCOUNT-ID` header.
      * 
-     * <p>The returned token is valid for 12 hours. Send it on subsequent requests as
-     * `Authorization: JWT &lt;JWT_TOKEN&gt;`.
+     * <p>The returned token is valid for 12 hours. Send it on subsequent requests as `Authorization: JWT
+     * &lt;JWT_TOKEN&gt;`.
      * 
      * @param security The security details to use for authentication.
-     * @param shippoAccountId Optional. The object ID of a Managed Shippo Account. Platform accounts set this to
-     *         mint a JWT scoped to one of their managed accounts.
+     * @param shippoAccountId Optional. The object ID of a Managed Shippo Account. Platform accounts set this to mint a JWT scoped to one of their managed accounts. `Shippo-Account-Id` and `SHIPPO-ACCOUNT-ID` are the same header.
      * @param embeddedAuthorizationRequest 
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -97,6 +98,34 @@ public class EmbeddedAuthorization {
     public CreateEmbeddedAuthorizationResponse create(
             CreateEmbeddedAuthorizationSecurity security, Optional<String> shippoAccountId,
             EmbeddedAuthorizationRequest embeddedAuthorizationRequest) {
+        return create(security, shippoAccountId, embeddedAuthorizationRequest,
+            Optional.empty());
+    }
+
+    /**
+     * Create a JWT
+     * 
+     * <p>Creates a short-lived JSON Web Token (JWT) that client-side applications can use to authenticate
+     * against the Shippo API without exposing a long-lived API token.
+     * 
+     * <p>Authenticate this request with either a Shippo API token (`Authorization: ShippoToken
+     * &lt;API_TOKEN&gt;`) or an OAuth bearer token (`Authorization: Bearer &lt;OAUTH_BEARER_TOKEN&gt;`).
+     * Platform accounts can mint a token on behalf of a Managed Shippo Account by setting the
+     * `SHIPPO-ACCOUNT-ID` header.
+     * 
+     * <p>The returned token is valid for 12 hours. Send it on subsequent requests as `Authorization: JWT
+     * &lt;JWT_TOKEN&gt;`.
+     * 
+     * @param security The security details to use for authentication.
+     * @param shippoAccountId Optional. The object ID of a Managed Shippo Account. Platform accounts set this to mint a JWT scoped to one of their managed accounts. `Shippo-Account-Id` and `SHIPPO-ACCOUNT-ID` are the same header.
+     * @param embeddedAuthorizationRequest 
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateEmbeddedAuthorizationResponse create(
+            CreateEmbeddedAuthorizationSecurity security, Optional<String> shippoAccountId,
+            EmbeddedAuthorizationRequest embeddedAuthorizationRequest, Optional<Options> options) {
         CreateEmbeddedAuthorizationRequest request =
             CreateEmbeddedAuthorizationRequest
                 .builder()
@@ -104,7 +133,9 @@ public class EmbeddedAuthorization {
                 .embeddedAuthorizationRequest(embeddedAuthorizationRequest)
                 .build();
         RequestOperation<CreateEmbeddedAuthorizationRequest, CreateEmbeddedAuthorizationResponse> operation
-              = new CreateEmbeddedAuthorization.Sync(sdkConfiguration, security, _headers);
+              = new CreateEmbeddedAuthorization.Sync(
+                                    sdkConfiguration, security, options,
+                                    _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
